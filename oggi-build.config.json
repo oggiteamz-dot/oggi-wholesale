@@ -1,6 +1,16 @@
 {
-  "live_url": "",
+  "_comment": "filesize_enforce stays false until the module split (docs/SPLIT-PLAN.md Part B). Turning it on today would fail the build on a working product. Flip to true with max_file_lines 300 after step 9, so the file cannot grow back.",
+  "live_url": "https://oggi-wholesale.oggi-teamz.workers.dev",
   "source_dirs": ["app"],
+  "persistence_allowlist": "app/index.html",
+  "persistence_symbol": "DATA_KEYS",
+  "state_object": "STATE",
+  "persistence_device_only": [
+    "authed", "role", "wid", "username", "previewWid",
+    "theme", "offline", "bnav", "snav", "onav", "ord",
+    "cart", "repsCache", "sales", "users"
+  ],
+  "_device_only_note": "Per-device ON PURPOSE. Syncing which tab you are on, or who is signed in on this phone, would be a bug of its own. Written down so it is a decision rather than something someone remembers.",
   "max_file_lines": 600,
   "filesize_enforce": false,
   "has_database": true

@@ -31,6 +31,18 @@ HANDLER = re.compile(
     r"""\bon(?:click|submit|change|input|keyup|keydown|blur|focus)\s*=\s*["']\s*([A-Za-z_$][\w$]*)\s*\(""",
     re.I,
 )
+# A handler may legitimately OPEN WITH A KEYWORD rather than a call:
+#     onclick="if(event.target===this) close();"
+#     onkeydown="if(event.key==='Enter')submit()"
+# The pattern above sees `if(` and reports a missing function called `if`.
+# Four such lines in a real product were reported as dead buttons — all four
+# were working controls. A false alarm is the one failure mode that gets a gate
+# deleted, so keywords are never treated as handler names.
+JS_KEYWORDS = {
+    "if", "for", "while", "switch", "return", "typeof", "void", "delete",
+    "new", "do", "try", "catch", "throw", "with", "in", "of", "instanceof",
+    "function", "await", "yield", "case", "else",
+}
 DECL = re.compile(
     r"(?:function\s+([A-Za-z_$][\w$]*)"
     r"|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)"
@@ -70,7 +82,10 @@ def run(cfg: dict) -> Result:
                 declared.add(name)
 
         for m in HANDLER.finditer(text):
-            handler_uses.append((m.group(1), text.count("\n", 0, m.start()) + 1, label))
+            name = m.group(1)
+            if name in JS_KEYWORDS:
+                continue  # `onclick="if(...) doThing()"` — a guard, not a handler name
+            handler_uses.append((name, text.count("\n", 0, m.start()) + 1, label))
 
         if path.suffix.lower() in HTML_EXTS:
             for pattern, why in ((DEAD_ANCHOR, "link goes nowhere"), (UNRENDERED_HREF, "link still contains a template placeholder")):

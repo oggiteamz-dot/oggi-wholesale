@@ -1,0 +1,35 @@
+id: FEAT-0006
+title: A new-arrivals announcement actually reaches the buyer
+status: planned
+role: buyer
+path: /catalogs
+
+# STATE.announcements is written at 3242 and read at 1009 and 3230 — and it is
+# on no save list. It does not survive a reload on the wholesaler's own device
+# and has NEVER once reached a buyer. The feature is listed as shipped.
+# This is the exact failure class the persistence check documents by name.
+
+steps:
+  - As a wholesaler, launch a catalogue and announce new arrivals
+  - Reload
+  - Open the app as a buyer on a DIFFERENT device
+expect: The badge is there on both, and it clears when the buyer opens the catalogue
+
+persists:
+  - announcements
+
+notifies:
+  - the buyer, in-app
+
+admin_editable:
+  - announcement.badge_label
+  - announcement.empty_message
+
+unhappy_paths:
+  - Buyer not allowed that catalogue -> no announcement, not even a hint it exists
+  - Two announcements on one catalogue -> the newer one wins, no duplicate badge
+  - Announced then unlaunched -> the badge disappears
+  - Proven on a fresh browser context, not a reload -> the reload is served from cache
+
+verified_by: ""
+last_proven_at: ""

@@ -1,334 +1,371 @@
-# PRD — OGGI Wholesale 2.0 · **v2 (CORRECTED)**
+---
+topic: prd
+status: current
+version: 3
+date: 2026-08-11
+supersedes: docs/archive/PRD-v2-2026-08-02.md
+---
 
-**Supersedes** `[C] PRD — OGGI Wholesale 2.0.md` (v1, 2026-07-16), which must be
-marked **⛔ SUPERSEDED — DO NOT BUILD FROM**.
+# PRD — OGGI Wholesale · v3
 
-**Prepared:** 2026-08-02. **Status:** working build, deployed live at
-`oggi-wholesale.oggi-teamz.workers.dev`. **Not production-safe for real customer
-data** (§11).
-**Owner:** Hadi Hamza (OGGI). Non-technical product owner — the developer is the
-technical authority.
+**11 August 2026 · Owner: Hadi Hamza (OGGI)**
+**Status: live and in real use. Not yet safe for a second tenant — §11.**
 
-> ### Why v2 exists
-> v1 defined product stock as **per-colour only**, with no size dimension, and
-> order lines as `{c,q,pid}` — colour, quantity, product id, **no size**.
-> That was not the design. The `Colour|Size` variant model was specified in
-> `Inventory System — Design & Research` (24 Jun), built, and deployed as backend
-> Version 8. The 2.0 rewrite dropped it, and **v1 then wrote the loss down as if
-> it were the intent.**
->
-> **Anyone who builds v1 faithfully reproduces the bug.** Worse, v1 §11 item 6
-> instructs the developer to *"emit **per-colour** order lines"* — following that
-> remediation repairs the multi-colour defect while permanently cementing the
-> missing size dimension.
->
-> Every change from v1 is marked **`[v2]`** and justified. Nothing from v1 has
-> been silently dropped.
+**Supersedes** `docs/archive/PRD-v2-2026-08-02.md`. Nothing in v2 has been
+dropped; where v2 is now out of date, the change is marked **`[v3]`** and the
+reason given. v2 corrected v1's data model and that correction has since been
+*built* — this version records what was actually shipped, adds the market
+position, and states what a technical reviewer should attack.
+
+> **How to read this.** §1–§7 are the product. §8–§10 are how it is built and
+> run. §11 is what is wrong with it. §12 is where it stands against the market,
+> and it is not flattering. If you have twenty minutes, read §11 and §12.
 
 ---
 
-## 1. One-paragraph summary
+## 1. What it is
 
-*(unchanged from v1)* OGGI Wholesale 2.0 is a single-file web app (one
-`index.html`, vanilla JavaScript, no build step) that lets a fashion **buyer**
-(retail shop) discover wholesalers, request access, browse a catalog, and place
-orders using four wholesale selling modes; lets a **wholesaler** manage products,
-catalogs, orders, clients and inventory; and gives the **owner** (OGGI) a CRM
-over every wholesaler. Deployed as a Cloudflare Worker, sharing data through a
-single Supabase row plus a localStorage offline cache. An excellent **UX
-prototype** with a weak **backend/security model**.
+A wholesale ordering application for fashion and apparel wholesalers and their
+stockists. A **buyer** (a retail shop) finds a wholesaler, requests access,
+browses a private catalogue at their own pricing and places an order on a phone.
+A **wholesaler** manages products, catalogues, orders, clients, reps and
+inventory. A **rep** takes orders on behalf of clients. The **owner** (OGGI) has a
+console across every wholesaler.
 
-## 2. Goals & non-goals
+It installs to a phone home screen as a real app, works with the connection down,
+and has no build step: it is static files plus a database.
 
-**Goals** *(unchanged)* — buyer places a correct order on a phone in under a
-minute · support the four real selling models · self-serve wholesaler console ·
-owner CRM · offline-first, syncs, never loses work.
+**It is in daily use.** This is a working product with real orders in it, not a
+prototype.
 
-**Non-goals (current phase)** — payments/checkout · shipping/logistics/invoicing/
-accounting · native iOS/Android.
+## 2. Goals and non-goals
 
-**`[v2]` Multi-currency — status changed from flat non-goal to OPEN QUESTION.**
-v1 declared single-`$` a non-goal. The pre-2.0 CRM carried a per-wholesaler
-`currency` field with no successor. Lebanon is a two-currency market. Flagged for
-Hadi; not scheduled. *Recording it so it is a decision, not an amnesia.*
+**Goals.** A buyer places a *correct* order on a phone in under a minute · the
+four real wholesale selling models are supported natively, not bent into a
+generic cart · a wholesaler runs their whole catalogue and stock themselves ·
+OGGI sees across every tenant · it keeps working when the connection does not.
 
-## 3. Personas & roles
+**Non-goals for this phase.** Payments and checkout · shipping, logistics and
+invoicing · native iOS and Android apps · e-invoicing compliance (§12.5).
 
-| Role | Who | Core jobs |
-|---|---|---|
-| **Buyer** | Retail shop owner / purchaser | Find wholesalers → request access → browse → order → track |
-| **Wholesaler** | Supplier account (SQUARE, Milano) | Dashboard, products, catalogs, orders, clients, inventory |
-| **Owner** | OGGI operator (Hadi) | CRM over all wholesalers, create accounts + logins, all requests & orders |
-| **`[v2]` Salesperson / rep** | Wholesaler's own staff, created by the wholesaler | Orders **on behalf of** a client; own client list, own order history, per-client held carts |
+**`[v3]` Multi-currency remains an open question, not a non-goal.** Lebanon is a
+two-currency market and the `wholesalers` table already carries a `currency`
+field with no UI successor. Recorded so it stays a decision rather than an
+amnesia.
 
-**`[v2]` The rep role was missing from v1 entirely** and is fully built
-(8 features, verified in code 2 Aug).
+## 3. Roles
 
-**`[v2]` Credentials removed from this document.** v1 §3 printed the live admin
-password in plaintext. Treat it as **leaked** and rotate it (audit T1-1).
-Demo logins now live in Supabase Auth, not in page code.
+| Role | Who | What they do | What they must never do |
+|---|---|---|---|
+| **Buyer** | Retail shop owner or purchaser | Find wholesalers, request access, browse launched catalogues, order, track, reorder | See cost, supplier or stock. See another buyer's pricing |
+| **Sales rep** | A wholesaler's own salesperson | Hold concurrent carts for several clients, order on their behalf, log visits | Reach another wholesaler's data |
+| **Wholesaler** | The supplier account | Products, catalogues, orders, clients, reps, inventory, locations | See another wholesaler's anything |
+| **Owner (OGGI)** | Hadi | Every wholesaler, provisioning, platform totals | — |
 
-## 4. Selling models (the domain heart)
+**`[v3]` Rep credentials moved server-side on 2 August 2026** (`public.reps`, via
+`rep_login` / `create_rep`). They previously synced as plaintext inside the shared
+document, readable by every authenticated tenant. **Any rep password that existed
+before that date must be treated as leaked and rotated.**
+
+## 4. The selling models — the domain heart
+
+This is the reason a general-purpose B2B cart does not fit, and it is the
+strongest technical argument in the product.
 
 1. **Open stock** — any quantity per variant, capped at live on-hand.
-2. **Prepack** — fixed packs; one pack = a preset size run (`PACK_RUN` = 36:1,
-   37:2, 38:3, 39:3, 40:2, 41:1 · `PACK_UNIT` 12 pcs). Buyer chooses pack count.
-3. **Full series** — the complete size run; buyer chooses how many series.
-4. **Ratio pack** — buyer picks sizes/colours; `RATIO_CURVE` auto-fills.
+2. **Prepack** — fixed packs; one pack is a preset size run (`PACK_RUN` 36:1,
+   37:2, 38:3, 39:3, 40:2, 41:1 · `PACK_UNIT` 12 pcs). The buyer chooses packs.
+3. **Full series** — the complete size run; the buyer chooses how many series.
+4. **Ratio pack** — the buyer picks sizes and colours; `RATIO_CURVE` auto-fills.
 
-**`[v2]` Correctness gaps restated at the correct root:**
-- v1 called the multi-colour collapse (T2-1) a *line-emission* bug. It is not.
-  It is a **data-model** bug: there is nowhere to put a per-variant quantity, so
-  the cart is forced to lump. Fixing emission alone does not fix it.
-- Only **open** mode caps against stock. `chgPack` / `chgSeries` / `chgPacks`
-  check nothing — a buyer can stage an order for a zero-stock product in three
-  of the four modes. **All four modes are size-run-shaped, so none can be capped
-  correctly until stock carries the size axis.**
+Generic B2B platforms make a retailer *"click Add to Cart 30 separate times"* for
+one style in several sizes and colours, because they treat every SKU as a
+standalone item ([RepSpark](https://www.repspark.com/blog/why-standard-b2b-platforms-fail-apparel-brands)).
+Handling the size run as a first-class object is the part of this product that is
+genuinely well judged.
 
-## 5. Primary user journeys
+**Known gap, unchanged from v2 and still open.** Only *open* mode caps against
+stock. `chgPack`, `chgSeries` and `chgPacks` check nothing, so a buyer can stage
+an order against zero stock in three of the four modes. All four are size-run
+shaped, so none can be capped correctly until per-size stock is complete (§7).
 
-**J1 — Buyer onboarding & first order.** Sign in → Suppliers → request access →
-approval → launched catalogs → product → mode-aware ordering → cart → place order
-→ lands in the wholesaler's Orders as `new`.
-**`[v2]` v1's "single most important functional fix" (unpersisted access request)
-was FIXED and deployed 2 Aug** — version `a71c0d3b`. `denyReq` had the same
-defect and is fixed in the same deployment.
+## 5. Journeys
 
-**J2 — Wholesaler fulfilment.** **`[v2]` The ladder is FOUR stages, not three:**
-`new → confirmed → packed → shipped`, plus per-line `toggleLineShipped` for
-partial shipments. On **confirm**, stock deducts and an inventory OUT movement is
-logged. `packed` is a pure status flag with no stock effect.
+**J1 — Buyer's first order.** Sign in → Suppliers → request access → approval →
+launched catalogues → product → mode-aware ordering → cart → place → lands in the
+wholesaler's Orders as `new`.
 
-**J3 — Catalog management.** Products (price, was, material, mode, **`[v2]`
-per-variant stock**, cost) → Catalogs (curate, catalog-special prices, launch
-toggle) → Preview as customer.
+**J2 — Fulfilment.** `new → confirmed → packed → shipped`, plus per-line partial
+shipment. Confirming deducts stock and writes an inventory OUT movement.
 
-**J4 — Inventory intelligence.** Dashboard · Alerts (breakout detection: a
-variant selling ≥1.5× the sibling median while low → reorder flag) · Stock ·
-Receive · Movements · Valuation. **`[v2]` Breakout detection is the system's
-stated #1 job** — *"the Blue tee is flying and nobody noticed"* — and it is
-**strictly weaker without the size axis**: a style can be dead in aggregate while
-`Blue|M` is stocking out.
+**J3 — Catalogue management.** Products (price, was, material, mode, per-variant
+stock, cost) → Catalogues (curate, catalogue-special prices, restrict to named
+clients, launch toggle) → preview as customer.
 
-**J5 — Owner CRM.** Totals → Wholesalers (CRUD + login provisioning, toggle
-active) → drill into products/requests/orders. **`[v2]` Of the six specified
-owner features, three are NOT built:** audit log, deactivation reason + notice,
-2-signal at-risk flag. The billing renewals list is partial (fields exist; no
-sorted list, badges, or "mark paid").
+**J4 — Inventory.** Dashboard · alerts with breakout detection · stock · receive ·
+movements · valuation · locations and transfers · barcodes · cycle count ·
+forecast · dead stock · ABC.
 
-## 6. Functional requirements (by module)
-
-**Auth & session** — single login; role from credentials; persists across
-reloads; sign out clears. *(Must be server-side — §11.)*
-
-**Buyer** — supplier marketplace · access-request form · catalog list (launched
-only) · product list · mode-aware product page · colour gallery · quantity keypad
-· cart · place order · account. **`[v2]` Plus 13 shipped features:** order-status
-timeline · reorder from history · searchable order history · MOQ/pack-size
-stepper · out-of-stock labelling · edit-while-`new` + change request · activity
-feed · supplier directory · favourites · low-stock & price-change badges · order
-notes · "ordered N times" line.
-
-**Wholesaler** — dashboard KPIs · product CRUD incl. **`[v2]` per-variant stock**
-+ internal cost · multi-catalog builder · preview-as-customer · orders inbox ·
-client/request approve-deny · inventory. **`[v2]` Plus:** pick-list · reorder ·
-bulk price update · duplicate-as-template · archive/discontinue · notify new
-arrivals · WhatsApp broadcast helper · days-since-last-order · per-client notes ·
-locations & transfers · barcodes · cycle count.
-
-**Owner** — platform KPIs · wholesaler CRUD incl. login provisioning ·
-per-wholesaler products · global requests & orders · **`[v2]`** universal search ·
+**J5 — Owner console.** Platform totals → wholesalers (CRUD, login provisioning,
+active toggle) → drill into products, requests, orders → universal search →
 onboarding checklist.
 
-**`[v2]` Salesperson** — searchable/recency-sorted client list · own order history
-· wholesaler's orders-by-rep summary · coverage snapshot · **concurrent per-client
-carts** · rep-curated "usual order" · call/visit note · rep→wholesaler request note.
+**`[v3]` The audit log is now built** (`logAudit`, `auditLog`, `auditActionLabel`)
+— v2 listed it as one of **three unbuilt items out of six specified owner
+features**. Two remain unbuilt: **deactivation reason + notice**, and the
+**two-signal at-risk flag**. The **billing renewals list is still partial** —
+`paidUntil` and plan fields exist and are seeded (11 occurrences in source), but
+there is no sorted list, no badges and no "mark paid".
 
-**Cross-cutting** — two themes · offline banner · guided tours · reset-demo ·
-**`[v2]`** PWA install (4 role manifests + service worker).
+## 6. What is shipped
+
+Verified against the source on 11 August 2026, not from a previous list.
+
+**Buyer** — supplier marketplace · access request · launched-catalogue list ·
+product list · mode-aware product page · colour gallery · quantity keypad · cart ·
+place order · **account screen with order history search** · order-status
+timeline · reorder from history · searchable history · MOQ and pack-size stepper ·
+out-of-stock labelling · edit-while-`new` and change request · activity feed ·
+favourites · low-stock and price-change badges · order notes · "ordered N times".
+
+*v2 counted 13 buyer features and separately listed a "supplier directory". No such
+component exists in the source — the string appears nowhere — so it is treated as a
+second name for the supplier marketplace rather than a lost feature. Recorded
+because dropping it silently would have been indistinguishable from losing it.*
+
+**Wholesaler** — dashboard KPIs · product CRUD with per-variant stock and internal
+cost · multi-catalogue builder with per-catalogue pricing and client restriction ·
+preview-as-customer · orders inbox · client and request approve/deny · pick list ·
+reorder · bulk price update · duplicate-as-template · archive and discontinue ·
+notify new arrivals *(see §11.3 — this one does not persist)* · WhatsApp broadcast
+helper · days-since-last-order · per-client notes · locations and transfers ·
+barcodes · cycle count.
+
+**Rep** — searchable, recency-sorted client list · own order history ·
+orders-by-rep summary · coverage snapshot · concurrent per-client carts ·
+rep-curated "usual order" · call and visit notes · rep-to-wholesaler request note.
+
+**Owner** — platform KPIs · wholesaler CRUD with login provisioning ·
+per-wholesaler products · global requests and orders · universal search ·
+onboarding checklist · audit log.
+
+**Cross-cutting** — two themes · offline banner · guided tours · reset demo · PWA
+install with four role manifests and a service worker.
+
+*Counted from source: 551 distinct functions across 23 script blocks.*
+
+## 7. Data model
+
+**The normative specification is `docs/DATA-MODEL.md`.** It carries PRD v2 §7
+forward in full — the product object, the variant key rules, the order-line matrix
+including the `packs[]` branch, the stock/location invariant, the numbered
+migration, and the `orders` and `requests` record shapes — corrected against the
+source. Build from that file, not from this summary. In short:
+
+A product declares its own axes. Variant keys are `_total` (no axes), the axis
+value (one axis), or `Colour|Size` (two). Keys are stable identifiers — renaming a
+colour **remaps** its keys and must never delete-and-recreate, which is a
+confirmed regression that silently destroys stock. Order lines are a matrix of
+`{variant, qty}` cells and must always be pick-ready — `Red-S×3, Red-M×5,
+Blue-L×2` — never collapsed to a lumped number.
+
+**`[v3]` The v2 correction has been built, and built carefully.** `vkey()`
+implements the key format exactly. `stockVOf()` reads the legacy positional array
+and the new keyed map through `isMapStock()`. `hasVariantStock()` gates per
+product. `migrateProductStock` / `revertProductStock` are a matched pair, and
+`variantSelfTest()` asserts against live data that every unit survives and that
+migrate → revert is byte-identical.
+
+**The migration rule stands: never invent a size split.** Dividing 47 units across
+four sizes is wrong for every product and undetectable afterwards. A size-tracked
+product asks its wholesaler once for the real numbers.
+
+## 8. Non-functional
+
+Mobile-first, desktop from 900 px · offline-capable · tap acknowledged under
+100 ms, 60 fps, LCP under 2.5 s · OGGI dark green-black with mint `#54E5A0`, no
+eye icon, no six-point star · `*.workers.dev` only · code commented to
+handover standard.
+
+## 9. Stack
+
+Vanilla HTML, CSS and JavaScript in one file, no build step, Poppins, CSS-gradient
+imagery, supabase-js v2 from CDN, Supabase for Postgres/Auth/Storage, static
+upload to Cloudflare Workers.
+
+**The no-build-step decision was correct for its context and expensive in
+maintenance.** Both halves are true and the roadmap treats them as one trade to
+be renegotiated, not a mistake to be apologised for (§13).
+
+## 10. Deploy
+
+**Twelve files, not three.** Uploading only `index.html` and the logos silently
+strips install, icons and offline support. Full list in `docs/ARCHITECTURE.md` §8.
+The Deploy button often needs a second click, and **the live URL must be checked
+for the new bytes** — a dashboard saying "deployed" is not evidence.
+
+## 11. What is wrong with it
+
+Full detail, with line numbers and reproduction, in `docs/AUDIT-2026-08-11.md`.
+Ranked by consequence.
+
+**11.1 The entire business is one row.** `wholesale_state` where `id='main'` holds
+every tenant's everything as one JSON document, rewritten whole 400 ms after any
+change. Concurrent edits do not merge — the later write replaces the earlier one
+entirely. The error callback on that write is empty, so a failed save looks like a
+success. Row-level security cannot express tenancy on a single row. **This is the
+first thing to fix and the first thing a reviewer will find.**
+
+**11.2 The committed schema does not run the application.** Six tables
+(`wholesale_state`, `catalogs`, `catalog_items`, `catalog_clients`, `reps`,
+`profiles`) and three functions (`get_catalog`, `rep_login`, `create_rep`) exist
+in the live Supabase project and in no file here. **This repository cannot
+currently rebuild the product it describes.** An hour of work fixes it.
+
+**11.3 Three things never persist.** `announcements` — which powers the "notify
+new arrivals" feature — is written to memory and to no save list, so it does not
+survive a reload and **has never reached a buyer**. `countSession` loses a stock
+count in progress. `reorderDraft` loses a draft.
+
+**11.4 Tenant isolation is deliberately open.** `03_owner_auth.sql` grants every
+authenticated user full access to every tenant's products, clients, orders and
+wholesalers via `using(true)`. The file says so in its own closing comment. That
+is defensible while OGGI is the sole account holder and indefensible the moment a
+second wholesaler gets a login. **The trigger for fixing it is the second tenant,
+not a date.**
+
+**11.5 One old copy of the UI is still in the file** — about 1,000 lines
+containing 21 dead function copies and most of the 14 duplicated element ids.
+Nothing is broken by it, but editing the wrong copy changes nothing while
+appearing to succeed.
+
+**11.6 Silence.** 21 empty catch blocks and 10 more that return a default and move
+on. Two of them are the cloud save and the image-upload fallback.
+
+**11.7 Thirteen unescaped writes to the page.** `esc()` is used 226 times, so
+escaping is the norm; two of the thirteen are genuinely wholesaler-supplied
+values. **`[v3]` A Content-Security-Policy now exists** (v2 recorded it as
+missing) but carries `script-src 'unsafe-inline'`, which it must while the UI is
+built on inline handlers — so it is not yet a real backstop.
+
+**11.8 One file, 6,249 lines.** Editors have silently truncated it on save on five
+separate occasions, each time killing every login and button.
+
+**`[v3]` Items now closed since v2:** server-side rep auth ✅ · access-request
+persistence ✅ (2 Aug, `a71c0d3b`) · `demo_all` policy dropped ✅ (1 Aug) ·
+plaintext rep passwords removed from the synced document ✅ · CSP present ✅ ·
+variant-keyed model built ✅ · owner audit log built ✅.
+
+## 12. Where this stands in its market
+
+Researched 11 August 2026; sources and the full competitive set in
+`docs/MARKET-2026-08-11.md`. This section is deliberately unflattering.
+
+**12.1 Five of the six "distinctive" features are table stakes.** Private
+customer-specific catalogue links with per-buyer pricing is the *defining* feature
+of the category, not a differentiator — SparkLayer gives three price lists on its
+free tier, Shopify ships three B2B catalogues on every paid plan from $39/mo,
+B2B Wave gives 20–200. Buyer self-service, order minimums, per-customer price
+lists and multi-location inventory are all standard, usually tier-gated. Barcode
+scanning is standard in inventory tools and absent from fashion line-sheet tools
+only because their customers use a separate WMS.
+
+**12.2 One feature is genuinely rare: offline.** Only Onsight ($54–70/user/month)
+and Pepperi ($500–1,500/month) ship real offline order capture in the mainstream
+set, and Pepperi's offline sync is itself a recurring complaint. Nothing in the
+fashion tier has it. **But offline is rarely *requested* in reviews** — the demand
+for it is regional, not global.
+
+**12.3 The honest wedge is geography, economics and service — not features.**
+
+- **Faire operates in 40 countries and not one is in MENA.** Ankorstore is Europe
+  only. A Beirut wholesaler is structurally excluded from the two largest B2B
+  marketplaces.
+- **Connectivity is coupled to electricity.** Freedom House's 2025 report
+  documents months-long outages in southern Lebanon and Beirut suburbs. This is
+  the strongest possible justification for the offline-first design, and it is
+  evidence, not assertion.
+- **Support is the category's worst-rated attribute, everywhere.** NuORDER:
+  *"7 out of 10 times issues are not resolved properly."* Faire: *"trying to get
+  help for nearly 3 weeks."* Pepperi: *"support is not 24/7 and the time zone is
+  CET."* An agency in Beirut answering on WhatsApp in Arabic within the hour beats
+  every vendor in the set on the thing they are all worst at.
+- **Recurring card payments are unreliable in Lebanon.** Free is not only
+  generous, it may be the only collectable model.
+
+**12.4 What it competes with is free, not expensive.** Both marketplaces charge
+**0% commission on a brand's own retailers** — Faire Direct and Ankorstore's My
+Network. Private catalogues to buyers you already have is exactly this product's
+job, and the marketplaces' price for that job is already zero. The commission only
+bites on *new customer discovery*, which this product does not do at all.
+
+**12.5 The regulatory line to hold.** Saudi ZATCA e-invoicing Wave 24 (threshold
+SAR 375,000) went live 30 June 2026 with the penalty waiver ended; the UAE's
+Peppol mandate begins piloting 1 July 2026. Both demand structured XML, Arabic,
+cryptographic stamps and in-country retention. **Stay on the ordering side of the
+line and hand invoicing to the customer's accounting system.** Building compliant
+e-invoicing would sink a team this size.
+
+**12.6 The cautionary tale worth telling.** Intuit sunset TradeGecko /
+QuickBooks Commerce on 31 August 2023 and cut off every non-US user in June 2022
+**with no migration path offered.** Shopify retired Handshake around October 2023.
+Owning the code and the database is not paranoia in this category; it is the
+observed failure mode.
+
+## 13. Roadmap
+
+Ordered by consequence, not by appetite.
+
+| # | Item | Size | Gate it opens |
+|---|---|---|---|
+| 1 | Dump and commit the live schema | 1 h | The repository can rebuild the product |
+| 2 | Report failures on the cloud save and image fallback | 1 h | Failures stop being invisible |
+| 3 | Persist `announcements` and `countSession` | 2 h | One shipped feature starts working; counts stop being lost |
+| 4 | Delete the dead UI blocks | 2 h | Two check failures close; edits get safer |
+| 5 | Per-tenant rows instead of `id='main'` | days | **The gate to a second tenant** |
+| 6 | Real RLS keyed to `wid` | half a day | Same gate. Do 5 and 6 together |
+| 7 | Cap stock in all four selling modes | days | Depends on 8 |
+| 8 | Finish per-size stock across all products | weeks, per wholesaler | Correct breakout detection, valuation, capping |
+| 9 | Split into ES modules | 6–10 sessions | Editing stops being dangerous — `docs/SPLIT-PLAN.md` |
+
+**Items 5 and 6 are the production gate.** Everything before them is worth doing
+this week; nothing after them matters if a second wholesaler can read the first
+one's cost prices.
+
+## 14. What is genuinely good — do not rebuild
+
+Re-verified in the source today. The gradient imagery system · the two-theme
+engine where overlays inherit colours · the offline localStorage layer · **the
+responsive patches** · the dependency-free guided tour · inventory breakout
+detection and valuation · the
+four-stage order ladder with per-line partial shipment · the complete rep module ·
+the reversible, self-testing variant migration · bcrypt password hashing with a
+`SECURITY DEFINER` login function · the buyer-safe `catalog_products` view.
 
 ---
 
-## 7. `[v2]` DATA MODEL — **THE CORE CORRECTION**
+## Change log
 
-### 7.1 What v1 said (wrong)
+**2026-08-11 — v3.** Rebuilt from source rather than from v2. Recorded that v2's
+data-model correction has been *built* and how. Closed seven v2 open items with
+evidence. Added §12 (market position, researched today) and §13 (ranked roadmap).
+Added the two findings no previous document contained: the committed schema does
+not match the running application, and three state keys never persist. Corrected
+two claims in the public README that were false.
 
-```
-products {wid:[{ …, colours[], stock[] }]}     // stock[] is per-colour
-orders   [{ …, lines:[{c, q, pid}] }]          // colour, qty, product — no size
-```
+**Correction made the same day, after an adversarial completeness audit:** the
+first draft of v3 claimed nothing from v2 had been dropped. That was false. v2 §7
+was a *normative specification* and had been replaced with a description of the
+implementation, losing the `packs[]` order-line branch, the product object shape,
+the `orders` and `requests` record shapes, the `needsSizing` flag, the
+palette-index conversion rule, the axis-order rule, the batch/expiry reservation
+and the `{total:n}` decision record — plus, outside §7, the append-only `orders`
+requirement, "the responsive patches" from the do-not-rebuild list, and the buyer
+account screen. All are now restored in `docs/DATA-MODEL.md` and here.
 
-### 7.2 What the code actually does today (worse than v1 admitted)
-
-```js
-mkProduct(...) → { colours:[0,1,2,3],        // indices into a global palette
-                   stock:[120,80,8,60] }     // POSITIONAL array, indexed by colour
-p.loc = { "L1":[120,80,8,60], "L2":[…] }     // per-location, same positional index
-recalcStock(p,wid): nc = p.colours.length    // the only axis that exists
-order line: { c, q, pid, note, voice, shipped? }   // c = colour NAME string
-```
-
-Stock is a **positional array keyed by colour index**. `p.stock[2]` is "the third
-colour". There is no size anywhere in stock, at any location.
-
-**Three competing representations exist across the estate:**
-
-| Source | No-variant key | Variant stock |
-|---|---|---|
-| `Inventory System — Design & Research` §3 | `_total` | `{"Colour\|Size": qty}` |
-| `BUILD STATUS & HANDOFF` session 5 | `{total: n}` | `{"Colour\|Size": qty}` |
-| **The live code** | *(none)* | **positional array by colour index** |
-
-### 7.3 `[v2]` THE CORRECTED MODEL (normative)
-
-**A variant is generic.** The product declares its own axes; the app labels them
-Colour/Size by default but reads whatever the product defines.
-
-```js
-product = {
-  id, name, ref, price, was, material, mode, cost, moq, supplier…,
-  axes:   ["Colour","Size"],                 // 0, 1 or 2 axes. Declared per product.
-  cols:   [{name, hex, img, barcode}],       // axis-1 values (colour objects)
-  sizes:  ["S","M","L","XL"],                // axis-2 values
-  stock:  { "Blue|M": 24, "Blue|L": 8, "Red|M": 0 },   // ← KEYED MAP, not an array
-  loc:    { "L1": { "Blue|M": 20, … }, "L2": { … } },  // same keys, per location
-  sizingStatus: "ok" | "needsSizing"         // migration flag — see 7.5
-}
-```
-
-**Variant key rules (resolves the three-way conflict — this is F2):**
-
-| Axes declared | Key format | Example |
-|---|---|---|
-| 2 | `"<Axis1>\|<Axis2>"` | `"Blue\|M"`, `"Mango\|500ml"` |
-| 1 | the single axis value, **no pipe** | `"Blue"` |
-| 0 | the reserved key **`_total`** | `_total` |
-
-- `_total` wins over `{total:n}` — it lives in the same keyspace as real variants,
-  so one map shape covers every product. A colour literally named `_total` is not
-  a realistic collision.
-- **Keys are stable identifiers.** Renaming a colour **remaps its keys** — it must
-  never delete-and-recreate (that is confirmed regression #3, which silently
-  destroys stock).
-- Axis order is fixed by `axes[]` and never inferred from key content.
-
-**Order lines become a matrix, not a scalar:**
-
-```js
-line = { pid, sellHow,
-         cells: [ {v:"Blue|M", q:5}, {v:"Blue|L", q:3}, {v:"Red|M", q:2} ],
-         packs: [ {v:"Blue", pack:"Pack A", count:2} ],   // prepack / series modes
-         note, voice, shipped }
-```
-
-**A line must always be pick-ready** — `Red-S×3, Red-M×5, Blue-L×2` — and must
-never collapse to a lumped number. This is the fix v1 §11.6 got wrong.
-
-**Stock is keyed by (location × variant).** Batch/expiry remain **nullable** extra
-dimensions per the Inventory design, so FMCG works later with no schema change.
-
-### 7.4 `[v2]` What this unblocks
-
-Colour × size stock · per-colour(-and-size) barcodes · size-break/breakage table ·
-correct deduction on confirm · stock capping in all four selling modes · correct
-variant-velocity and breakout detection · valuation and dead-stock by variant ·
-Sell-How v2 Mode A's colour × size grid. **Seven open items, one change.**
-
-### 7.5 `[v2]` Migration (decision taken 2 Aug: **ask the wholesaler per product**)
-
-1. Convert each positional `stock[i]` to `{"<colourName>": qty}` — a **1-axis**
-   map. **No number changes; totals are preserved exactly.**
-2. Set `sizingStatus:"needsSizing"` on any product that declares `sizes[]`.
-3. That product shows a one-time "Set your size split" prompt in the editor. The
-   wholesaler enters the real per-size numbers **once**; the app then writes
-   2-axis keys and sets `sizingStatus:"ok"`.
-4. **Never invent a split.** Dividing 47 across 4 sizes is wrong for every
-   product and undetectable afterwards. Rejected explicitly.
-5. Legacy `colours:[0,1,2,3]` palette-index products must be converted to `cols[]`
-   objects first — `pcv()` already reads both; the migration must not.
-
-### 7.6 Other state (corrected)
-
-**`[v2]` `DATA_KEYS` is 14 keys, not the 9 v1 listed:**
-`users, buyer, wholesalers, products, catalogs, requests, orders, invMoves,
-locations, clients, invSettings, salesCarts, repRequests, wholesalerSignups`.
-
-- **`[v2]` `locations` is LIVE**, not "defined but unused (dead)" as v1 states —
-  locations, transfers and per-location stock all ship.
-- **`[v2]` `users` must be removed from `DATA_KEYS`.** It syncs rep accounts with
-  **plaintext passwords** into the shared doc, which every authenticated tenant
-  downloads. Open Tier-1 item.
-- **orders** `[{id,wid,buyer,rep,cust{},when,pcs,total,status,lines[],note}]`
-- **requests** `[{id,buyer,wid,phone,loc,sells,vol,status}]`
-
-### 7.7 Persistence *(unchanged, still the root problem)*
-
-localStorage `oggi_wholesale_v1` (offline cache) + Supabase
-`public.wholesale_state` — **the entire business for all tenants in ONE row
-`id='main'`**, upserted whole. Last-write-wins. **`[v2]`** Partial branch sync
-(1 Aug) narrowed the blast radius; the architecture is unchanged.
-
----
-
-## 8. Non-functional requirements
-
-*(unchanged)* Mobile-first, desktop ≥900px · offline-capable · tap-ack <100 ms,
-60 fps, LCP <2.5 s · OGGI brand dark green-black + mint `#54E5A0`, **no eye icon,
-no 6-point star** · `*.workers.dev` only (`*.pages.dev` is blocked on the owner's
-network) · fully commented, handoff-ready code.
-
-## 9. Tech stack
-
-*(unchanged)* Vanilla HTML/JS/CSS, single file, no build · Poppins · CSS-gradient
-imagery · Supabase JS v2 from CDN · Cloudflare Worker static upload.
-
-## 10. `[v2]` Deploy & assets — **CORRECTED, v1 IS DANGEROUS HERE**
-
-v1 says upload three files (`index.html` + two logos). **The build is now a PWA
-and requires all 12.** Uploading three would silently strip install, icons and
-offline support.
-
-```
-index.html · sw.js
-manifest-default.json · manifest-customer.json · manifest-owner.json · manifest-wholesaler.json
-oggi-logo.png · oggi-logo-white.png
-icon-192.png · icon-192-maskable.png · icon-512.png · icon-512-maskable.png
-```
-
-Cloudflare → Workers & Pages → `oggi-wholesale` → New deployment → upload all 12
-→ Deploy (button often needs a second click) → **verify the live URL actually
-serves the new bytes**, not just that the dashboard says "deployed".
-
-## 11. Known limitations & the gate to production
-
-1. **Server-side auth.** ✅ largely done (Supabase Auth, Jul 25). **Reps still use
-   the client-side fallback. Admin password never confirmed rotated — treat as leaked.**
-2. **Per-tenant isolation + real RLS.** ✅ `demo_all` dropped 1 Aug.
-3. **Split the `id='main'` row** into per-tenant rows + append-only `orders`. ❌ **open.**
-4. **Escape all user input + CSP.** 🟡 `esc()` exists and is used 208×. **No CSP. ❌**
-5. **Persist the access-request flow.** ✅ **done and deployed 2 Aug** (`a71c0d3b`).
-6. **`[v2]` CORRECTED — v1's wording is a trap.** v1 said *"cap stock across all
-   four modes and emit **per-colour** order lines."* Per-colour is not enough and
-   locks in the defect. **Requirement: cap stock across all four modes against
-   the VARIANT key, and emit per-VARIANT order lines** (§7.3).
-7. **`[v2]` Remove `users` from `DATA_KEYS`** — plaintext rep passwords currently
-   sync to a doc readable by every authenticated tenant. ❌ **open.**
-
-## 12. What already works well (do not rebuild)
-
-*(unchanged, and re-verified 2 Aug)* Gradient imagery · the two-theme system
-engineered so overlays inherit colours · the offline localStorage layer · the
-responsive patches · the dependency-free guided-tour engine · inventory
-breakout-detection and valuation logic. **`[v2]` Add:** the 4-stage order ladder
-with per-line partial shipment, the rep module (8/8), and the buyer round (13/13).
-
----
-
-## `[v2]` Change log
-- **2026-08-02 — v2 created.** Corrected the data model to the variant-keyed
-  design (§7), resolved the three-way `_total`/`{total:n}`/positional-array
-  conflict, corrected §11.6 from "per-colour" to "per-variant", corrected the
-  deploy manifest from 3 files to 12, corrected the order ladder to 4 stages,
-  corrected `DATA_KEYS` 9→14, marked `locations` live, added the rep role,
-  redacted the admin password, recorded the multi-currency question, and marked
-  items 5 and 2 done. **No requirement from v1 was removed.**
+**2026-08-02 — v2.** Corrected the data model to the variant-keyed design,
+resolved the `_total` / `{total:n}` / positional-array conflict, corrected §11.6
+from "per-colour" to "per-variant", corrected the deploy manifest from 3 files to
+12, corrected the order ladder to 4 stages, corrected `DATA_KEYS` from 9 to 14,
+marked `locations` live, added the rep role, redacted the admin password, recorded
+the multi-currency question. Archived at `docs/archive/PRD-v2-2026-08-02.md`.

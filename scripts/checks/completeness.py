@@ -30,6 +30,27 @@ The research does not end in a report. It ends in a FILE THIS SCRIPT READS:
 So "is anything missing?" becomes computable, exactly the way "is anything
 removed?" already is — and the same matrix that starts the project becomes the
 checklist scored against the finished build. One artifact, both ends.
+
+THE ADOPTION PROBLEM, AND THE `shipped` VERDICT
+-----------------------------------------------
+A product that existed before this workflow has no feature files, because the
+workflow did not exist when it was built. Scoring it with `match` on every row
+made this check report twenty features that a customer uses daily as "agreed to
+build, but no feature was ever created for it".
+
+That is false, and false is fatal here: the whole argument for this gate is that
+its findings are true and reproducible. A check that calls a shipped feature
+missing teaches the owner to disbelieve the one check that can see an absence.
+
+So there is a fourth verdict:
+
+    shipped — it already exists, it predates the feature-file workflow, and the
+              `why` column names where it is proven instead.
+
+It still cannot be used to hide: `shipped` REQUIRES evidence in `why`, exactly as
+`skip` requires a reason. What it does not require is a retro-fitted feature file
+for something that has been in production for months. New work still uses
+`match`/`beat` and still needs a feature file, so the teeth stay in.
 """
 
 from __future__ import annotations
@@ -100,11 +121,13 @@ def run(cfg: dict) -> Result:
     feats = _declared_features(root)
     agreed = [r for r in rows if r.get("verdict", "").lower() in BUILD_VERDICTS]
     skipped = [r for r in rows if r.get("verdict", "").lower() == "skip"]
+    shipped = [r for r in rows if r.get("verdict", "").lower() == "shipped"]
 
     missing_feat: list[str] = []   # agreed, but never turned into a feature
     dangling: list[str] = []       # points at a feature file that does not exist
     unapproved: list[str] = []     # built but not yet signed off by the owner
     unexplained_skip: list[str] = []
+    unevidenced_shipped: list[str] = []
 
     for r in agreed:
         label = f"{r.get('id', '?')}  {r.get('feature', '(unnamed)')}"
@@ -122,11 +145,18 @@ def run(cfg: dict) -> Result:
                 f"{r.get('id', '?')}  {r.get('feature', '(unnamed)')}  —  skipped with no reason given"
             )
 
+    for r in shipped:
+        if not r.get("why"):
+            unevidenced_shipped.append(
+                f"{r.get('id', '?')}  {r.get('feature', '(unnamed)')}  —  marked shipped with no "
+                f"evidence. Name where it is proven, or change the verdict to 'match'"
+            )
+
     total = len(agreed)
     done = total - len(missing_feat) - len(dangling) - len(unapproved)
 
     # Never built at all, or pointing nowhere -> the product is incomplete. FAIL.
-    hard = missing_feat + dangling + unexplained_skip
+    hard = missing_feat + dangling + unexplained_skip + unevidenced_shipped
     if hard:
         return Result(
             NAME,
@@ -148,9 +178,12 @@ def run(cfg: dict) -> Result:
             unapproved[:20],
         )
 
-    return Result(
-        NAME,
-        PASS,
-        f"All {total} agreed features exist and are approved by you"
-        + (f", {len(skipped)} deliberately skipped with reasons." if skipped else "."),
-    )
+    parts = []
+    if total:
+        parts.append(f"all {total} agreed features exist and are approved by you")
+    if shipped:
+        parts.append(f"{len(shipped)} already shipped before the feature workflow")
+    if skipped:
+        parts.append(f"{len(skipped)} deliberately skipped with reasons")
+    return Result(NAME, PASS, ("Scope is accounted for: " + ", ".join(parts) + ".") if parts
+                  else "Scope is accounted for.")

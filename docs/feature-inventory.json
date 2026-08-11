@@ -1,0 +1,2934 @@
+{
+ "edge_functions": [],
+ "features": [
+  {
+   "file": "features/FEAT-0001.yml",
+   "id": "FEAT-0001",
+   "line": 1,
+   "title": "Cap stock in all four selling modes"
+  },
+  {
+   "file": "features/FEAT-0002.yml",
+   "id": "FEAT-0002",
+   "line": 1,
+   "title": "Per-size stock on every product"
+  },
+  {
+   "file": "features/FEAT-0003.yml",
+   "id": "FEAT-0003",
+   "line": 1,
+   "title": "One database row per tenant instead of one for everyone"
+  },
+  {
+   "file": "features/FEAT-0004.yml",
+   "id": "FEAT-0004",
+   "line": 1,
+   "title": "A wholesaler can only ever see their own data"
+  },
+  {
+   "file": "features/FEAT-0005.yml",
+   "id": "FEAT-0005",
+   "line": 1,
+   "title": "Tell someone when a save does not reach the cloud"
+  },
+  {
+   "file": "features/FEAT-0006.yml",
+   "id": "FEAT-0006",
+   "line": 1,
+   "title": "A new-arrivals announcement actually reaches the buyer"
+  },
+  {
+   "file": "features/FEAT-0007.yml",
+   "id": "FEAT-0007",
+   "line": 1,
+   "title": "A stock count survives an interruption"
+  }
+ ],
+ "files": [
+  {
+   "file": "app/index.html",
+   "lines": 6249
+  },
+  {
+   "file": "app/sw.js",
+   "lines": 16
+  }
+ ],
+ "functions": [
+  {
+   "file": "app/index.html",
+   "line": 2030,
+   "name": "activeClientName"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5497,
+   "name": "addEpCol"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5517,
+   "name": "addEpColsBulk"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2732,
+   "name": "addLocation"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5155,
+   "name": "addRep"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1653,
+   "name": "addToCart"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2234,
+   "name": "addToCart"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1890,
+   "name": "advanceOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2457,
+   "name": "advanceOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4550,
+   "name": "afterAccountRender"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1456,
+   "name": "afterProductRender"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2561,
+   "name": "alertRow"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3185,
+   "name": "applyBulkPrice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2801,
+   "name": "applyData"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5378,
+   "name": "applyGridStockToProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 840,
+   "name": "applySession"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1905,
+   "name": "approveReq"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2536,
+   "name": "approveReq"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3716,
+   "name": "approveWholesalerSignup"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4105,
+   "name": "auditActionLabel"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5712,
+   "name": "barcodeSVG"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5722,
+   "name": "bcOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4255,
+   "name": "blobToDataUrl"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5413,
+   "name": "blockedByVariantStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2283,
+   "name": "brandCard"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2281,
+   "name": "brandLogoImg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2282,
+   "name": "brandLogoInner"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4746,
+   "name": "btnIn"
+  },
+  {
+   "file": "app/index.html",
+   "line": 623,
+   "name": "buildColourKeys"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1807,
+   "name": "buildGallery"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3176,
+   "name": "bulkPriceBarHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3175,
+   "name": "bulkSelCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1766,
+   "name": "buyerAccount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1051,
+   "name": "buyerActivityFeedHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1048,
+   "name": "buyerActivityTotalUnread"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1040,
+   "name": "buyerActivityUnreadCounts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1005,
+   "name": "buyerAnnouncementItems"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1030,
+   "name": "buyerApprovalItems"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2088,
+   "name": "buyerBackHome"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1083,
+   "name": "buyerCanBrowse"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1668,
+   "name": "buyerCart"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1415,
+   "name": "buyerCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2089,
+   "name": "buyerCatalogList"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1217,
+   "name": "buyerFavoriteItems"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1250,
+   "name": "buyerFavoritesSectionHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2127,
+   "name": "buyerFilter"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2187,
+   "name": "buyerHasOrderedProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1301,
+   "name": "buyerHome"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1272,
+   "name": "buyerMarketplaceCardHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1129,
+   "name": "buyerMarketplaceCategories"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1135,
+   "name": "buyerMarketplaceFiltered"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1280,
+   "name": "buyerMarketplaceHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1144,
+   "name": "buyerMarketplaceItemPrice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1114,
+   "name": "buyerMarketplaceProducts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4472,
+   "name": "buyerOrdInRange"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4446,
+   "name": "buyerOrderDetailHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4429,
+   "name": "buyerOrderEditRequestHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4378,
+   "name": "buyerOrderEditRowsHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4483,
+   "name": "buyerOrderHistoryFiltered"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4414,
+   "name": "buyerOrderNoteSectionHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4474,
+   "name": "buyerOrderSearchText"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4473,
+   "name": "buyerOrderStatusMatches"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1018,
+   "name": "buyerOrderUpdateItems"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4505,
+   "name": "buyerOrdersFilterBarHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4541,
+   "name": "buyerOrdersFilterText"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4515,
+   "name": "buyerOrdersListHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1438,
+   "name": "buyerProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2138,
+   "name": "buyerProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2099,
+   "name": "buyerProducts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2222,
+   "name": "buyerRealizedOrdersWith"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1156,
+   "name": "buyerRecommendedProducts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2226,
+   "name": "buyerReliabilityLineHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3057,
+   "name": "buyerReorderSheetHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 996,
+   "name": "buyerTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 986,
+   "name": "buyerTabs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1103,
+   "name": "buyerVisibleWholesalerIds"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3334,
+   "name": "cancelCycleCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4747,
+   "name": "card1"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2028,
+   "name": "catSpecial"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3234,
+   "name": "catalogHasFreshAnnouncement"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5433,
+   "name": "cellKeyFor"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5443,
+   "name": "cellStockOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1480,
+   "name": "chgOpen"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1499,
+   "name": "chgPack"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1541,
+   "name": "chgPacks"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1514,
+   "name": "chgSeries"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4283,
+   "name": "clearVoice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2037,
+   "name": "clientBlocked"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2032,
+   "name": "clientDiscount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2503,
+   "name": "clientFilter"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3735,
+   "name": "clientNamesForWid"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2031,
+   "name": "clientRec"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5030,
+   "name": "clientUsualOrderLines"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4905,
+   "name": "clientVisitSummaryHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4901,
+   "name": "clientVisits"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1821,
+   "name": "closeGallery"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5766,
+   "name": "closeScanner"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1363,
+   "name": "closeSheet"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2273,
+   "name": "cnav"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5263,
+   "name": "colCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5260,
+   "name": "colGrad"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5262,
+   "name": "colObj"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2800,
+   "name": "collectData"
+  },
+  {
+   "file": "app/index.html",
+   "line": 766,
+   "name": "colourIndexOfKey"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3650,
+   "name": "confirmDeactivateWholesaler"
+  },
+  {
+   "file": "app/index.html",
+   "line": 857,
+   "name": "continueAsBuyer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5923,
+   "name": "copyShareLink"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3272,
+   "name": "copyWhatsappText"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5929,
+   "name": "createClientLogin"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1437,
+   "name": "curProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1552,
+   "name": "currentPieces"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4813,
+   "name": "currentSectionKey"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5562,
+   "name": "dateChips"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5563,
+   "name": "dateRangeInputs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3287,
+   "name": "daysSinceBadgeHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3282,
+   "name": "daysSinceLastOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3606,
+   "name": "decide"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3724,
+   "name": "declineWholesalerSignup"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6111,
+   "name": "deepLinkParams"
+  },
+  {
+   "file": "app/index.html",
+   "line": 552,
+   "name": "defaultLocId"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2740,
+   "name": "deleteLocation"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6014,
+   "name": "deleteRestrictedCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1908,
+   "name": "denyReq"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2539,
+   "name": "denyReq"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6116,
+   "name": "dlContainer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6122,
+   "name": "dlLoad"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6146,
+   "name": "dlLogin"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6157,
+   "name": "dlRenderItems"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6121,
+   "name": "dlShow"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6137,
+   "name": "dlShowLogin"
+  },
+  {
+   "file": "app/index.html",
+   "line": 874,
+   "name": "doLogin"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2613,
+   "name": "doReceive"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2647,
+   "name": "doReceive2"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2692,
+   "name": "doTransfer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5665,
+   "name": "donutSVG"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3496,
+   "name": "downloadCSV"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3201,
+   "name": "duplicateProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5741,
+   "name": "editBc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2405,
+   "name": "editCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4863,
+   "name": "editClient"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1921,
+   "name": "editProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2341,
+   "name": "editProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6023,
+   "name": "editRestrictedCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2045,
+   "name": "effPrice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4715,
+   "name": "endTour"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4846,
+   "name": "enforceBaseLogins"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3680,
+   "name": "enforceWholesalerActive"
+  },
+  {
+   "file": "app/index.html",
+   "line": 565,
+   "name": "ensureAllLoc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 558,
+   "name": "ensureLoc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4659,
+   "name": "ensureTourNodes"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5332,
+   "name": "epCellStockFromProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5324,
+   "name": "epCellStockUniform"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5470,
+   "name": "epColEditor"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5479,
+   "name": "epColEditorGrid"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5541,
+   "name": "epEyeClose"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5535,
+   "name": "epEyeLoad"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5537,
+   "name": "epEyeNav"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5538,
+   "name": "epEyeSample"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5540,
+   "name": "epEyeUse"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5523,
+   "name": "epEyedrop"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5355,
+   "name": "epGridCell"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5247,
+   "name": "epPhotoGrid"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5302,
+   "name": "epSizesList"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4249,
+   "name": "esc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5847,
+   "name": "esc2"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2430,
+   "name": "exitPreview"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4117,
+   "name": "exportAuditLogCSV"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3501,
+   "name": "exportClientsCSV"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5609,
+   "name": "exportOrdersCSV"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4207,
+   "name": "exportOwnerOrdersCSV"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3498,
+   "name": "exportWholesalersCSV"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1233,
+   "name": "favoriteDraftLines"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1206,
+   "name": "favoriteHeartBtn"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5724,
+   "name": "findByBarcode"
+  },
+  {
+   "file": "app/index.html",
+   "line": 537,
+   "name": "findProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 950,
+   "name": "flashSaved"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5692,
+   "name": "fld"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1661,
+   "name": "flyToCart"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1825,
+   "name": "gd"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3892,
+   "name": "genStrongPassword"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1826,
+   "name": "gm"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1808,
+   "name": "grender"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5364,
+   "name": "gridStockIsSafeToSave"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1827,
+   "name": "gu"
+  },
+  {
+   "file": "app/index.html",
+   "line": 799,
+   "name": "hasVariantStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5244,
+   "name": "heroCue"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5243,
+   "name": "heroImg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5245,
+   "name": "heroTap"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2125,
+   "name": "hlBadge"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2126,
+   "name": "hlChip"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2124,
+   "name": "hlOpt"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2857,
+   "name": "hydrate"
+  },
+  {
+   "file": "app/index.html",
+   "line": 988,
+   "name": "ic"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5555,
+   "name": "inDateRange"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5655,
+   "name": "invABC"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2551,
+   "name": "invAlerts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2580,
+   "name": "invAlertsView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5726,
+   "name": "invBarcodesView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3352,
+   "name": "invCountRows"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3342,
+   "name": "invCountScopePickerHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3365,
+   "name": "invCountView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2572,
+   "name": "invDash"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5651,
+   "name": "invDead"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5645,
+   "name": "invForecast"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5668,
+   "name": "invForecastView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5659,
+   "name": "invHealth"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5679,
+   "name": "invInsightsView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2712,
+   "name": "invLocationsView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2751,
+   "name": "invMovements"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2627,
+   "name": "invReceiveView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5636,
+   "name": "invSet"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5690,
+   "name": "invSettingsView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2582,
+   "name": "invStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2571,
+   "name": "invTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2761,
+   "name": "invValuation"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5639,
+   "name": "invVelWindow"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2545,
+   "name": "invVelocity"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1191,
+   "name": "isFavorited"
+  },
+  {
+   "file": "app/index.html",
+   "line": 872,
+   "name": "isLoginPhoneLike"
+  },
+  {
+   "file": "app/index.html",
+   "line": 753,
+   "name": "isMapStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5318,
+   "name": "jsAttrEsc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3229,
+   "name": "lastAnnouncementTs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2997,
+   "name": "lastOrderFor"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5180,
+   "name": "lineBg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1641,
+   "name": "lineColourSplit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2043,
+   "name": "listPrice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 836,
+   "name": "loadMyProfile"
+  },
+  {
+   "file": "app/index.html",
+   "line": 774,
+   "name": "locAsColourArray"
+  },
+  {
+   "file": "app/index.html",
+   "line": 660,
+   "name": "locMapOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 553,
+   "name": "locName"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2624,
+   "name": "locPickerHTML"
+  },
+  {
+   "file": "app/index.html",
+   "line": 824,
+   "name": "locStockOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2711,
+   "name": "locTotals"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2819,
+   "name": "logAudit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4909,
+   "name": "logClientVisit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 873,
+   "name": "loginPhoneToSyntheticEmail"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2201,
+   "name": "lowStockPillHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2737,
+   "name": "makeDefaultLoc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1592,
+   "name": "maxPackUnits"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1615,
+   "name": "maxPacksForColour"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4722,
+   "name": "maybeAutoTour"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2544,
+   "name": "median"
+  },
+  {
+   "file": "app/index.html",
+   "line": 673,
+   "name": "migrateProductStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 473,
+   "name": "mkProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1428,
+   "name": "modeLabel"
+  },
+  {
+   "file": "app/index.html",
+   "line": 946,
+   "name": "money"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2166,
+   "name": "moqMessageHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2165,
+   "name": "moqRemaining"
+  },
+  {
+   "file": "app/index.html",
+   "line": 536,
+   "name": "myCatalogs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2275,
+   "name": "myClients"
+  },
+  {
+   "file": "app/index.html",
+   "line": 551,
+   "name": "myLocations"
+  },
+  {
+   "file": "app/index.html",
+   "line": 535,
+   "name": "myProducts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4952,
+   "name": "myRepRequests"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5077,
+   "name": "myReps"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5246,
+   "name": "nextPhoto"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4272,
+   "name": "noteVoiceBlock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3238,
+   "name": "notifyNewArrivals"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2934,
+   "name": "oBtn"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1966,
+   "name": "obtn"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2374,
+   "name": "of"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5344,
+   "name": "onEpSizesChange"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5769,
+   "name": "onScanResult"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3553,
+   "name": "onboardingHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 846,
+   "name": "openApp"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4459,
+   "name": "openBuyerOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3105,
+   "name": "openBuyerReorder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2098,
+   "name": "openCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3640,
+   "name": "openDeactivateWholesaler"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1239,
+   "name": "openFavoritesReorder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1813,
+   "name": "openGallery"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1431,
+   "name": "openProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2134,
+   "name": "openProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2594,
+   "name": "openReceive"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3021,
+   "name": "openReorderSheet"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5119,
+   "name": "openRepRequests"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1349,
+   "name": "openRequest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5745,
+   "name": "openScanner"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1346,
+   "name": "openSupplier"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2069,
+   "name": "openSupplier"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2657,
+   "name": "openTransfer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3268,
+   "name": "openWhatsappBroadcast"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3278,
+   "name": "openWhatsappShare"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1381,
+   "name": "openWholesalerSignup"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1466,
+   "name": "openZone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1923,
+   "name": "opt"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2349,
+   "name": "opt"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4034,
+   "name": "opt"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5559,
+   "name": "ordInRange"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1619,
+   "name": "orderBreakdown"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4305,
+   "name": "orderContactHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2433,
+   "name": "orderEditRequestSellerHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4359,
+   "name": "orderEditableForBuyer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4308,
+   "name": "orderLinesHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4368,
+   "name": "orderLinesHtmlBuyer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2951,
+   "name": "orderLinesHtmlEditable"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2948,
+   "name": "orderNextActionLabel"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2940,
+   "name": "orderRealized"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4339,
+   "name": "orderShipCounts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2941,
+   "name": "orderStatusMeta"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2945,
+   "name": "orderStatusPillHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1647,
+   "name": "orderSummary"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4321,
+   "name": "orderTimeLabel"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4344,
+   "name": "orderTimelineHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4330,
+   "name": "orderTimelineStages"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5570,
+   "name": "orderTs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1459,
+   "name": "orderZone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2180,
+   "name": "outOfStockPillHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4073,
+   "name": "ownerActivityLogEntries"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4079,
+   "name": "ownerActivityLogView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3968,
+   "name": "ownerCopyLoginResult"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3905,
+   "name": "ownerCreateLogin"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3514,
+   "name": "ownerDash"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4026,
+   "name": "ownerEditProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3797,
+   "name": "ownerEditWholesaler"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3901,
+   "name": "ownerGeneratePassword"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3982,
+   "name": "ownerLoginMessageText"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3876,
+   "name": "ownerLoginTypeToggle"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4015,
+   "name": "ownerManage"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3539,
+   "name": "ownerOnboardingChecklist"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3751,
+   "name": "ownerOpenProfile"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5560,
+   "name": "ownerOrdInRange"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1997,
+   "name": "ownerOrders"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4191,
+   "name": "ownerOrdersView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1984,
+   "name": "ownerRequests"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4126,
+   "name": "ownerRequestsView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3474,
+   "name": "ownerRevenueReport"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4166,
+   "name": "ownerRunSearch"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4053,
+   "name": "ownerSaveProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3831,
+   "name": "ownerSaveWholesaler"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4141,
+   "name": "ownerSearchResults"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4162,
+   "name": "ownerSearchView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4005,
+   "name": "ownerSendLoginEmail"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3998,
+   "name": "ownerSendLoginWhatsApp"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1967,
+   "name": "ownerTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2935,
+   "name": "ownerTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3609,
+   "name": "ownerToggleActive"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3507,
+   "name": "ownerTotals"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1968,
+   "name": "ownerWholesalers"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3559,
+   "name": "ownerWholesalersView"
+  },
+  {
+   "file": "app/index.html",
+   "line": 636,
+   "name": "pAxes"
+  },
+  {
+   "file": "app/index.html",
+   "line": 594,
+   "name": "pColourNames"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1836,
+   "name": "padCancel"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1837,
+   "name": "padDone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1835,
+   "name": "padKey"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5513,
+   "name": "parseBulkColours"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5261,
+   "name": "pcv"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3697,
+   "name": "pendingWholesalerSignups"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2852,
+   "name": "persist"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1822,
+   "name": "pickGallery"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2968,
+   "name": "pickListHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5227,
+   "name": "pickProductImg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5248,
+   "name": "pickProductImgs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1703,
+   "name": "placeOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3390,
+   "name": "postCycleCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1484,
+   "name": "prepackZone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2429,
+   "name": "previewCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2428,
+   "name": "previewCustomer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2210,
+   "name": "priceChangedPillHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2988,
+   "name": "printPickList"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5179,
+   "name": "prodBg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 827,
+   "name": "prodCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2197,
+   "name": "productLowStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2164,
+   "name": "productMoq"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2179,
+   "name": "productOutOfStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2209,
+   "name": "productPriceChanged"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2178,
+   "name": "productTotalStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5623,
+   "name": "psizes"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5625,
+   "name": "psizesInit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6208,
+   "name": "pwaCloseOverlay"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6201,
+   "name": "pwaHideButton"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6211,
+   "name": "pwaInstallClick"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6184,
+   "name": "pwaIsIOS"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6191,
+   "name": "pwaIsIOSChrome"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6183,
+   "name": "pwaIsStandalone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6210,
+   "name": "pwaOverlay"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6199,
+   "name": "pwaShowButton"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4590,
+   "name": "q"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5624,
+   "name": "ratioOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1518,
+   "name": "ratioZone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1558,
+   "name": "recalc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2154,
+   "name": "recalc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4363,
+   "name": "recalcBuyerOrderTotals"
+  },
+  {
+   "file": "app/index.html",
+   "line": 804,
+   "name": "recalcStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 812,
+   "name": "reconcileLocToStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1545,
+   "name": "refreshOrderCard"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2608,
+   "name": "refreshReceiveSize"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5083,
+   "name": "refreshReps"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2641,
+   "name": "refreshRvSize"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5849,
+   "name": "refreshSellerLinks"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2310,
+   "name": "removeBrandLogo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4397,
+   "name": "removeBuyerOrderLine"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5498,
+   "name": "removeEpCol"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5249,
+   "name": "removeEpImg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1701,
+   "name": "removeLine"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3084,
+   "name": "removeReorderLine"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5165,
+   "name": "removeRep"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2735,
+   "name": "renameLocation"
+  },
+  {
+   "file": "app/index.html",
+   "line": 955,
+   "name": "render"
+  },
+  {
+   "file": "app/index.html",
+   "line": 972,
+   "name": "renderBuyer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2050,
+   "name": "renderBuyer"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5496,
+   "name": "renderEpCols"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2562,
+   "name": "renderInventory"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1848,
+   "name": "renderOwner"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1951,
+   "name": "renderOwner"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2922,
+   "name": "renderOwner"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1546,
+   "name": "renderRatioOut"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1847,
+   "name": "renderSeller"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1856,
+   "name": "renderSeller"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2249,
+   "name": "renderSeller"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3071,
+   "name": "reorderDraftHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3007,
+   "name": "reorderDraftLinesFromOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3029,
+   "name": "reorderDraftRowsHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3003,
+   "name": "reorderLinePrice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3048,
+   "name": "reorderSheetHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5105,
+   "name": "repActivitySummaryHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5100,
+   "name": "repLastOrderTs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5099,
+   "name": "repOrderCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2862,
+   "name": "resetDemo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5188,
+   "name": "resizeImageFile"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5123,
+   "name": "resolveRepRequest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2439,
+   "name": "respondToEditRequest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5395,
+   "name": "revertGridIfTurnedOff"
+  },
+  {
+   "file": "app/index.html",
+   "line": 706,
+   "name": "revertProductStock"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2646,
+   "name": "rvCols"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5011,
+   "name": "salesClientFilter"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4890,
+   "name": "salesCoverageHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5018,
+   "name": "salesEnterClient"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5031,
+   "name": "salesHasUsualOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5062,
+   "name": "salesNewClient"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5047,
+   "name": "salesOpenUsualOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4970,
+   "name": "salesPick"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4956,
+   "name": "salesRequestSectionHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5032,
+   "name": "salesSaveUsualOrder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5069,
+   "name": "salesSwitch"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5056,
+   "name": "salesUse"
+  },
+  {
+   "file": "app/index.html",
+   "line": 622,
+   "name": "sanitizeColourName"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5742,
+   "name": "saveBcEdit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2423,
+   "name": "saveCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4864,
+   "name": "saveClient"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4923,
+   "name": "saveClientVisit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5699,
+   "name": "saveInvSettings"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2839,
+   "name": "saveLocal"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1936,
+   "name": "saveProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2377,
+   "name": "saveProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6062,
+   "name": "saveRestrictedCatalog"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2835,
+   "name": "sbPull"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2833,
+   "name": "sbPush"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1872,
+   "name": "sbtn"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3450,
+   "name": "scanCountJump"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5808,
+   "name": "scanFindProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5767,
+   "name": "scanManual"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5804,
+   "name": "scanReceive"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4821,
+   "name": "sectionOpened"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4591,
+   "name": "seg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2391,
+   "name": "sellerCatalogs"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2505,
+   "name": "sellerClients"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5972,
+   "name": "sellerCopyLoginResult"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2311,
+   "name": "sellerDash"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5919,
+   "name": "sellerGeneratePassword"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5860,
+   "name": "sellerLinks"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5984,
+   "name": "sellerLoginMessageText"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5907,
+   "name": "sellerLoginTypeToggle"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1874,
+   "name": "sellerOrders"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2444,
+   "name": "sellerOrders"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5572,
+   "name": "sellerOrdersTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1909,
+   "name": "sellerProducts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2324,
+   "name": "sellerProducts"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5129,
+   "name": "sellerRepRequestsSectionHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5585,
+   "name": "sellerReport"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5139,
+   "name": "sellerRepsSection"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1892,
+   "name": "sellerRequests"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6000,
+   "name": "sellerSendLoginEmail"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5993,
+   "name": "sellerSendLoginWhatsApp"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1873,
+   "name": "sellerTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2274,
+   "name": "sellerTab"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4939,
+   "name": "sendRepRequest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1504,
+   "name": "seriesZone"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5723,
+   "name": "setBc"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4535,
+   "name": "setBuyerOrdF"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4536,
+   "name": "setBuyerOrdFrom"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4534,
+   "name": "setBuyerOrdStatus"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4537,
+   "name": "setBuyerOrdTo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4402,
+   "name": "setBuyerOrderLineNote"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4389,
+   "name": "setBuyerOrderLineQty"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4421,
+   "name": "setBuyerOrderNote"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1702,
+   "name": "setCartNote"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3336,
+   "name": "setCountQty"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1178,
+   "name": "setDiscoverMode"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1179,
+   "name": "setMarketplaceCategory"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5564,
+   "name": "setOrdF"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5565,
+   "name": "setOrdFrom"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4282,
+   "name": "setOrdNote"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5566,
+   "name": "setOrdTo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4078,
+   "name": "setOwnerActivityFilter"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5567,
+   "name": "setOwnerOrdF"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5568,
+   "name": "setOwnerOrdFrom"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5569,
+   "name": "setOwnerOrdTo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3079,
+   "name": "setReorderQty"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5571,
+   "name": "setReport"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3471,
+   "name": "setRevF"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3472,
+   "name": "setRevFrom"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3473,
+   "name": "setRevTo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5627,
+   "name": "setSizePreset"
+  },
+  {
+   "file": "app/index.html",
+   "line": 935,
+   "name": "setTheme"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5259,
+   "name": "shade"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1660,
+   "name": "shake"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5848,
+   "name": "shareLink"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5938,
+   "name": "showErr"
+  },
+  {
+   "file": "app/index.html",
+   "line": 923,
+   "name": "signOut"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5453,
+   "name": "sizeCellFieldHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5756,
+   "name": "startCameraScan"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3292,
+   "name": "startCycleCount"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4651,
+   "name": "startTour"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1982,
+   "name": "statCard"
+  },
+  {
+   "file": "app/index.html",
+   "line": 653,
+   "name": "stockMapOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 784,
+   "name": "stockVOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5765,
+   "name": "stopScan"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4439,
+   "name": "submitBuyerOrderEditRequest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3127,
+   "name": "submitBuyerReorder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3089,
+   "name": "submitReorder"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4948,
+   "name": "submitRepRequestForm"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1364,
+   "name": "submitRequest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1395,
+   "name": "submitWholesalerSignup"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1343,
+   "name": "supplierFilter"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3634,
+   "name": "syncWholesalerActiveToRealTable"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4592,
+   "name": "tb"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2676,
+   "name": "tfCols"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2688,
+   "name": "tfMax"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2680,
+   "name": "tfRefreshSize"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5759,
+   "name": "tick"
+  },
+  {
+   "file": "app/index.html",
+   "line": 948,
+   "name": "toast"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1534,
+   "name": "togCol"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1533,
+   "name": "togSize"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1983,
+   "name": "toggleActive"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1072,
+   "name": "toggleActivityGroup"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3222,
+   "name": "toggleArchiveProduct"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3164,
+   "name": "toggleBulkMode"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3170,
+   "name": "toggleBulkSel"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2420,
+   "name": "toggleCatItem"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2038,
+   "name": "toggleClientAccess"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3335,
+   "name": "toggleCountSort"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5350,
+   "name": "toggleEpGrid"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1196,
+   "name": "toggleFavorite"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1180,
+   "name": "toggleFollowWholesaler"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2404,
+   "name": "toggleLaunch"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2957,
+   "name": "toggleLineShipped"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6059,
+   "name": "toggleLinkClient"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6056,
+   "name": "toggleLinkItem"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4917,
+   "name": "toggleLogVisit"
+  },
+  {
+   "file": "app/index.html",
+   "line": 943,
+   "name": "toggleOffline"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4285,
+   "name": "toggleRec"
+  },
+  {
+   "file": "app/index.html",
+   "line": 6008,
+   "name": "toggleRestrictedLaunch"
+  },
+  {
+   "file": "app/index.html",
+   "line": 942,
+   "name": "toggleTheme"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4710,
+   "name": "tourNext"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4684,
+   "name": "tourPlace"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4712,
+   "name": "tourPrev"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4672,
+   "name": "tourShow"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5463,
+   "name": "transferSizeFieldHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1833,
+   "name": "typeQty"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2291,
+   "name": "uploadBrandLogo"
+  },
+  {
+   "file": "app/index.html",
+   "line": 2301,
+   "name": "uploadBrandLogoFile"
+  },
+  {
+   "file": "app/index.html",
+   "line": 5213,
+   "name": "uploadProductImg"
+  },
+  {
+   "file": "app/index.html",
+   "line": 4259,
+   "name": "uploadVoice"
+  },
+  {
+   "file": "app/index.html",
+   "line": 756,
+   "name": "variantKeysOf"
+  },
+  {
+   "file": "app/index.html",
+   "line": 720,
+   "name": "variantSelfTest"
+  },
+  {
+   "file": "app/index.html",
+   "line": 645,
+   "name": "vkey"
+  },
+  {
+   "file": "app/index.html",
+   "line": 590,
+   "name": "vsum"
+  },
+  {
+   "file": "app/index.html",
+   "line": 550,
+   "name": "wLocations"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3257,
+   "name": "whatsappBroadcastSheetHtml"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3246,
+   "name": "whatsappBroadcastText"
+  },
+  {
+   "file": "app/index.html",
+   "line": 947,
+   "name": "wholesaler"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1080,
+   "name": "wholesalerIsPublic"
+  },
+  {
+   "file": "app/index.html",
+   "line": 1088,
+   "name": "wholesalerProductSearchBlob"
+  },
+  {
+   "file": "app/index.html",
+   "line": 3701,
+   "name": "wholesalerSignupsSectionHtml"
+  }
+ ],
+ "generated": "2026-08-11",
+ "policies": [],
+ "routes": [],
+ "screens": [],
+ "tables": []
+}

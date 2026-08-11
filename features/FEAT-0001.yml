@@ -1,0 +1,35 @@
+id: FEAT-0001
+title: Cap stock in all four selling modes
+status: planned
+role: buyer
+path: /product
+
+# Today only OPEN mode caps against on-hand. chgPack, chgSeries and chgPacks
+# check nothing, so a buyer can stage an order for a product with zero stock in
+# three of the four modes. All four modes are size-run shaped, so none can cap
+# correctly until FEAT-0002 finishes. Sequence matters: do 0002 first.
+
+steps:
+  - Set a product to prepack mode with zero stock in one size
+  - Open it as a buyer
+  - Try to add a pack that needs that size
+expect: It refuses, names the size that is short, and offers what CAN be filled
+
+persists:
+  - orders
+
+notifies:
+  # nobody needs telling
+
+admin_editable:
+  - product.out_of_stock_label
+  - product.partial_availability_message
+
+unhappy_paths:
+  - Full series with one size short -> says which size, does not silently allow it
+  - Ratio pack that cannot be filled -> auto-fill stops at what exists
+  - Stock runs out between adding to cart and placing -> caught at placement, explained
+  - Two buyers order the last pack at once -> one succeeds, the other is told plainly
+
+verified_by: ""
+last_proven_at: ""

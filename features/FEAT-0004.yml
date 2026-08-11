@@ -1,0 +1,38 @@
+id: FEAT-0004
+title: A wholesaler can only ever see their own data
+status: planned
+role: wholesaler
+path: /platform
+
+# THE PRODUCTION GATE, part two. 03_owner_auth.sql currently grants every
+# authenticated user full access to every tenant via using(true). Its own
+# closing comment admits it. Defensible while OGGI is the only account holder;
+# indefensible the moment a second wholesaler has a login.
+#
+# An untested policy is not a policy. It is a hope.
+
+steps:
+  - Sign in as wholesaler A
+  - Attempt to read wholesaler B's products, clients and orders directly
+  - Run the cross-tenant denial test
+expect: Zero rows returned every time, and the automated test asserts it rather than assuming it
+
+persists:
+  - products
+  - clients
+  - orders
+
+notifies:
+  # nobody needs telling
+
+admin_editable:
+  # none — this is structural
+
+unhappy_paths:
+  - A shared catalogue link -> unauthenticated by design; needs entropy, expiry, revoke and rate limiting
+  - The owner account -> still sees everything, deliberately, and the test asserts that too
+  - A rep -> sees only their own wholesaler, never another
+  - A policy is later relaxed -> the denial test fails and the build goes red
+
+verified_by: ""
+last_proven_at: ""

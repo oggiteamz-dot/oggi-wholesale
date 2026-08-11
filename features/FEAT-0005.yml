@@ -1,0 +1,37 @@
+id: FEAT-0005
+title: Tell someone when a save does not reach the cloud
+status: planned
+role: wholesaler
+path: /any
+
+# app/index.html:2834 — the most important write path in the product ends in
+# .then(function(){}, function(){}). A failed save is indistinguishable from a
+# successful one. scripts/error-sink.js already exists and is not wired in.
+# The image-upload fallback at 4268 has the same shape and silently embeds a
+# base64 image into the shared document instead.
+
+steps:
+  - Put the device in aeroplane mode
+  - Change a product price
+  - Watch the screen
+expect: A visible, honest indicator that the change is not yet saved — and that it saves itself when the connection returns
+
+persists:
+  - products
+
+notifies:
+  - whoever is using it, on screen, immediately
+
+admin_editable:
+  - sync.pending_message
+  - sync.failed_message
+  - sync.recovered_message
+
+unhappy_paths:
+  - Connection returns -> it syncs and says so, without a reload
+  - It fails repeatedly -> escalates from quiet to loud, never stays silent
+  - An image upload fails -> reported, not silently embedded as base64
+  - Two tabs open -> the same state in both, no contradictory badges
+
+verified_by: ""
+last_proven_at: ""

@@ -1,0 +1,35 @@
+id: FEAT-0007
+title: A stock count survives an interruption
+status: planned
+role: wholesaler
+path: /inventory/stock
+
+# STATE.countSession is written at 3331 and persisted nowhere. A physical count
+# of hundreds of (colour,size) cells lives in memory only. A reload, or the
+# phone evicting a backgrounded tab, discards the lot — in a warehouse, on a
+# phone, which is exactly where counts happen.
+
+steps:
+  - Start a cycle count on a size-tracked product
+  - Enter counts for several cells
+  - Force-quit the app and reopen it
+expect: The count is exactly where it was left, against the same location it was started on
+
+persists:
+  - countSession
+
+notifies:
+  # nobody needs telling
+
+admin_editable:
+  - count.resume_prompt
+  - count.abandon_confirm
+
+unhappy_paths:
+  - The default location changes mid-count -> keeps writing to the location it started on
+  - Two people count the same location -> the second is warned, not silently merged
+  - Abandoned deliberately -> asks once, then clears
+  - Posted -> movements are written and the session clears
+
+verified_by: ""
+last_proven_at: ""

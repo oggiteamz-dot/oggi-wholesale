@@ -40,8 +40,8 @@ COLUMNS = [
     "feature",     # plain English, the way the owner would say it
     "area",        # contacts / pipeline / billing ...
     "rivals_have", # who already has it, semicolon separated
-    "verdict",     # match | beat | skip
-    "why",         # required for skip; the reason we're not doing it
+    "verdict",     # match | beat | skip | shipped
+    "why",         # required for skip AND shipped; the reason, or the evidence
     "source",      # research | complaint | interview | journey
     "feat_id",     # FEAT-0007 once it becomes a real feature
 ]
@@ -49,6 +49,7 @@ COLUMNS = [
 HEADER_NOTE = [
     "# FEATURE MATRIX — the agreed scope, and the final checklist. Same file, both ends.",
     "# verdict: match = build it · beat = build it better than they do · skip = deliberately not",
+    "#          shipped = it already exists and predates the feature files; why = where it is proven",
     "# EVERY match/beat row must end up with a feat_id, or the build goes red.",
     "# EVERY skip row must have a why. 'We didn't get to it' is not a why.",
 ]
@@ -138,7 +139,7 @@ def cmd_link(root: Path) -> int:
     by_title = {_norm(v["title"]): k for k, v in feats.items()}
     linked = 0
     for r in rows:
-        if r.get("feat_id") or r.get("verdict", "").lower() == "skip":
+        if r.get("feat_id") or r.get("verdict", "").lower() in ("skip", "shipped"):
             continue
         key = _norm(r.get("feature", ""))
         hit = by_title.get(key)
@@ -169,6 +170,7 @@ def cmd_score(root: Path, as_html: bool = False) -> int:
 
     agreed = [r for r in rows if r.get("verdict", "").lower() in ("match", "beat")]
     skipped = [r for r in rows if r.get("verdict", "").lower() == "skip"]
+    shipped = [r for r in rows if r.get("verdict", "").lower() == "shipped"]
 
     buckets = {"approved": [], "built": [], "building": [], "not started": [], "MISSING": []}
     for r in agreed:
@@ -197,6 +199,11 @@ def cmd_score(root: Path, as_html: bool = False) -> int:
         label = "NEVER BUILT — nothing else can see this" if name == "MISSING" else name.upper()
         print(f"  {label}  ({len(rs)})")
         for r in rs[:20]:
+            print(f"     {r.get('id'):<7} {r.get('feature','')[:56]}")
+        print()
+    if shipped:
+        print(f"  ALREADY SHIPPED — predates the feature files  ({len(shipped)})")
+        for r in shipped[:20]:
             print(f"     {r.get('id'):<7} {r.get('feature','')[:56]}")
         print()
     if skipped:

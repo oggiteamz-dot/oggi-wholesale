@@ -53,9 +53,26 @@ def _front_matter(text: str) -> dict[str, str]:
     return out
 
 
+# `ignore_dirs` is the SOURCE CODE ignore list, and it contains "docs" — because
+# the checks that read code have no business reading documentation.
+#
+# This check is the opposite: it reads documentation and nothing else. Reusing
+# that list meant it walked past `docs/`, which is precisely where every document
+# capable of drifting lives — the PRD, the architecture note, the audit, the
+# market research. It reported "2 topics, exactly one current document each" on a
+# repository holding seven topics and two superseded predecessors.
+#
+# A check that passes because it never looked is worse than no check.
+DOC_IGNORE = {
+    ".git", "node_modules", "dist", "build", ".next", ".cache", "vendor",
+    "coverage", ".venv", "venv", "__pycache__", "_backup_bundles", "_releases",
+    "_backups", "evidence",
+}
+
+
 def run(cfg: dict) -> Result:
     root = Path(cfg["_root"])
-    ignore = set(cfg["ignore_dirs"])
+    ignore = DOC_IGNORE
     by_topic: dict[str, list[tuple[str, str]]] = defaultdict(list)
     orphan_supersedes: list[str] = []
     scanned = 0

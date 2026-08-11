@@ -1,0 +1,40 @@
+id: FEAT-0003
+title: One database row per tenant instead of one for everyone
+status: planned
+role: owner
+path: /platform
+
+# THE PRODUCTION GATE, part one. Today wholesale_state holds id='main' — every
+# tenant's entire business as one JSON document, rewritten whole. Concurrent
+# edits do not merge; the later write replaces everything.
+# Method and dual-write plan: docs/SPLIT-PLAN.md Part A3. Do NOT skip the
+# dual-write week — that is what makes this reversible.
+
+steps:
+  - Run the fan-out migration against a copy
+  - Compare product, order and unit totals before and after
+  - Sign in as two wholesalers on two devices and edit at the same time
+expect: Totals match exactly, and neither wholesaler's change erases the other's
+
+persists:
+  - products
+  - orders
+  - clients
+  - catalogs
+  - invMoves
+  - locations
+
+notifies:
+  - the owner, if the migration finds a count mismatch
+
+admin_editable:
+  # none — this is structural
+
+unhappy_paths:
+  - Counts do not match -> the migration refuses to proceed, and says what differs
+  - A tenant has no data -> creates an empty row, does not crash
+  - Reading during the dual-write week -> new row preferred, old row as fallback
+  - Rollback needed -> the old row is still intact and authoritative until step 5
+
+verified_by: ""
+last_proven_at: ""

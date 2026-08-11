@@ -1,0 +1,38 @@
+id: FEAT-0002
+title: Per-size stock on every product
+status: planned
+role: wholesaler
+path: /inventory/stock
+
+# The dual-shape reader already ships: stockVOf reads the legacy positional
+# array and the new keyed map through isMapStock, hasVariantStock gates per
+# product, and variantSelfTest proves migrate -> revert is byte-identical.
+# What remains is running the migration across real products.
+#
+# THE RULE: never invent a size split. Dividing 47 units across four sizes is
+# wrong for every product and undetectable afterwards. Ask once, per product.
+
+steps:
+  - Open a size-tracked product that has not been migrated
+  - Enter the real per-size numbers when prompted
+  - Save, then reopen
+expect: Stock is held per (colour,size), the totals match what was there before, and sizingStatus reads ok
+
+persists:
+  - products
+
+notifies:
+  # nobody needs telling
+
+admin_editable:
+  - inventory.set_size_split_prompt
+  - inventory.size_split_help
+
+unhappy_paths:
+  - The entered sizes do not add up to the old total -> shown the difference, asked to confirm
+  - A colour is renamed afterwards -> keys are REMAPPED, never deleted and recreated
+  - Migration abandoned halfway -> the product still works on the old shape, nothing is lost
+  - variantSelfTest run after migrating -> zero mismatches, byte-identical revert
+
+verified_by: ""
+last_proven_at: ""

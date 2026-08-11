@@ -68,6 +68,7 @@ CHECKS = [
     "boundaries",       # one feature's code reaching into another's
     "secrets",          # credentials sitting in the code
     "duplicates",       # editing a dead copy that changes nothing
+    "dup_ids",          # two elements sharing an id — the code updates the wrong one
     "sources",          # two documents both claiming to be the truth
     "inventory_fresh",  # the ledger no longer matching the code
     "filesize",         # files too big to edit safely

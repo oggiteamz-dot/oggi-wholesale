@@ -44,12 +44,33 @@ def _written_keys(cfg: dict) -> dict[str, list[str]]:
         STATE['foo'] = ...
         STATE.foo.push(...)      (a mutation still needs persisting)
         STATE.foo ||= ...
+        STATE.foo[wid] = ...     (per-tenant data — see below)
+        STATE.foo[wid].unshift(...)
+
+    THE INDEXED FORMS MATTER MORE THAN THEY LOOK
+    --------------------------------------------
+    A multi-tenant product almost never writes `STATE.orders = …`. It writes
+    `STATE.orders[wid].unshift(…)`. An earlier version of this check only saw
+    the direct forms, so it reported three keys holding live business data —
+    catalogues, inventory movements, the buyer record — as "on the save list but
+    nothing ever writes it (dead)".
+
+    That is worse than missing them. A check that calls live data dead invites
+    someone to delete it from the save list, which would produce exactly the bug
+    this file exists to prevent.
     """
     obj = cfg.get("state_object", "STATE")
     patterns = [
         re.compile(rf"\b{re.escape(obj)}\.([A-Za-z_$][\w$]*)\s*(=[^=]|\|\|=|\?\?=|\+=)"),
         re.compile(rf"\b{re.escape(obj)}\[\s*['\"]([A-Za-z_$][\w$]*)['\"]\s*\]\s*="),
         re.compile(rf"\b{re.escape(obj)}\.([A-Za-z_$][\w$]*)\.(push|splice|unshift|pop|shift|sort)\("),
+        # indexed write:  STATE.orders[wid] = …   /   STATE.loc[a][b] = …
+        re.compile(rf"\b{re.escape(obj)}\.([A-Za-z_$][\w$]*)\s*(?:\[[^\]\n]+\]\s*)+(=[^=]|\|\|=|\?\?=|\+=)"),
+        # indexed mutation:  STATE.invMoves[wid].unshift(…)
+        re.compile(
+            rf"\b{re.escape(obj)}\.([A-Za-z_$][\w$]*)\s*(?:\[[^\]\n]+\]\s*)+"
+            rf"\.(push|splice|unshift|pop|shift|sort)\("
+        ),
     ]
     found: dict[str, list[str]] = {}
     for path in iter_source_files(cfg):
@@ -100,8 +121,23 @@ def run(cfg: dict) -> Result:
         )
 
     written = _written_keys(cfg)
+
+    # Some state is per-device ON PURPOSE: which tab you are on, the theme, the
+    # offline flag, who is signed in on THIS phone. Syncing those would be a bug
+    # of its own — two devices fighting over the current screen, or one device
+    # inheriting another's login.
+    #
+    # The check cannot tell deliberate from forgotten, so the product declares it:
+    #     "persistence_device_only": ["theme", "snav", "role", …]
+    # in oggi-build.config.json. That turns "we meant to do that" from a thing
+    # someone remembers into a thing someone wrote down and a reviewer can argue
+    # with. Anything not on either list is still treated as a bug, which is the
+    # whole point — the failure this file exists for was a key nobody had
+    # thought about at all.
+    device_only = set(cfg.get("persistence_device_only") or [])
+
     # Keys the app writes but never saves -> the dangerous direction.
-    unsaved = {k: v for k, v in written.items() if k not in allow}
+    unsaved = {k: v for k, v in written.items() if k not in allow and k not in device_only}
     # Keys on the save list that nothing ever writes -> dead weight, worth knowing.
     unwritten = sorted(allow - set(written))
 

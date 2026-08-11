@@ -6,16 +6,24 @@
 > 294 of 500 functions were undocumented and every line number was wrong.
 
 - Generated: 2026-08-11
-- Files: 9 · Lines: 7,339
-- Functions: 614
-- Declared features: 0
+- Files: 2 · Lines: 6,265
+- Functions: 574
+- Declared features: 7
 - Routes: 0 · Screens: 0
 - Database tables: 0 · Policies: 0
 - Edge functions: 0
 
 ## 1. Declared features
 
-_No features declared yet. Add `// @feature FEAT-0001 <plain-English title>` above the code that implements each feature, and a matching `features/FEAT-0001.yml`. Until then, 'is anything missing?' cannot be answered mechanically._
+| ID | Feature | Declared in |
+|---|---|---|
+| FEAT-0001 | Cap stock in all four selling modes | `features/FEAT-0001.yml:1` |
+| FEAT-0002 | Per-size stock on every product | `features/FEAT-0002.yml:1` |
+| FEAT-0003 | One database row per tenant instead of one for everyone | `features/FEAT-0003.yml:1` |
+| FEAT-0004 | A wholesaler can only ever see their own data | `features/FEAT-0004.yml:1` |
+| FEAT-0005 | Tell someone when a save does not reach the cloud | `features/FEAT-0005.yml:1` |
+| FEAT-0006 | A new-arrivals announcement actually reaches the buyer | `features/FEAT-0006.yml:1` |
+| FEAT-0007 | A stock count survives an interruption | `features/FEAT-0007.yml:1` |
 
 ## 2. Duplicate definitions — EDIT THE ACTIVE ONE
 
@@ -24,47 +32,21 @@ _No features declared yet. Add `// @feature FEAT-0001 <plain-English title>` abo
 | `addToCart` | `app/index.html:2234` | `app/index.html:1653` |
 | `advanceOrder` | `app/index.html:2457` | `app/index.html:1890` |
 | `approveReq` | `app/index.html:2536` | `app/index.html:1905` |
-| `approveWholesalerSignup` | `app/index.html:3716` | `app/harness_o8.js:54` |
-| `auditActionLabel` | `app/index.html:4105` | `app/harness_o8.js:109` |
-| `buyerCanBrowse` | `app/index.html:1083` | `app/harness_o9.js:57` |
 | `buyerProduct` | `app/index.html:2138` | `app/index.html:1438` |
-| `buyerVisibleWholesalerIds` | `app/index.html:1103` | `app/harness_o9.js:59` |
-| `confirmDeactivateWholesaler` | `app/index.html:3650` | `app/harness_o8.js:71`, `app/harness_o9.js:20` |
-| `declineWholesalerSignup` | `app/index.html:3724` | `app/harness_o8.js:63` |
 | `denyReq` | `app/index.html:2539` | `app/index.html:1908` |
 | `editProduct` | `app/index.html:2341` | `app/index.html:1921` |
-| `el` | `app/test_o9_deactivation.js:9` | `app/test_o8_auditlog.js:9` |
-| `enforceWholesalerActive` | `app/index.html:3680` | `app/harness_o9.js:31` |
-| `esc` | `app/index.html:4249` | `app/harness_o8.js:95`, `app/harness_o9.js:90` |
-| `esc2` | `app/index.html:5847` | `app/harness_o8.js:97` |
-| `exportAuditLogCSV` | `app/index.html:4117` | `app/harness_o8.js:99` |
-| `freshProduct` | `app/test_grid2.js:18` | `app/test_grid.js:19` |
-| `logAudit` | `app/index.html:2819` | `app/harness_o8.js:1` |
-| `ok` | `app/test_o9_deactivation.js:6` | `app/test_grid.js:13`, `app/test_grid2.js:11`, `app/test_grid3.js:12`, `app/test_o8_auditlog.js:6` |
-| `openDeactivateWholesaler` | `app/index.html:3640` | `app/harness_o9.js:9` |
 | `openProduct` | `app/index.html:2134` | `app/index.html:1431` |
-| `openSupplier` | `app/index.html:2069` | `app/harness_o9.js:66`, `app/index.html:1346` |
+| `openSupplier` | `app/index.html:2069` | `app/index.html:1346` |
 | `opt` | `app/index.html:4034` | `app/index.html:1923`, `app/index.html:2349` |
-| `ownerActivityLogEntries` | `app/index.html:4073` | `app/harness_o8.js:14` |
-| `ownerActivityLogView` | `app/index.html:4079` | `app/harness_o8.js:119` |
-| `ownerSaveWholesaler` | `app/index.html:3831` | `app/harness_o8.js:20` |
 | `ownerTab` | `app/index.html:2935` | `app/index.html:1967` |
-| `ownerToggleActive` | `app/index.html:3609` | `app/harness_o8.js:83`, `app/harness_o9.js:1` |
-| `placeOrder` | `app/index.html:1703` | `app/harness_o9.js:92` |
 | `recalc` | `app/index.html:2154` | `app/index.html:1558` |
 | `renderBuyer` | `app/index.html:2050` | `app/index.html:972` |
 | `renderOwner` | `app/index.html:2922` | `app/index.html:1848`, `app/index.html:1951` |
 | `renderSeller` | `app/index.html:2249` | `app/index.html:1847`, `app/index.html:1856` |
-| `resetGlobals` | `app/test_o9_deactivation.js:31` | `app/test_o8_auditlog.js:29` |
 | `saveProduct` | `app/index.html:2377` | `app/index.html:1936` |
 | `sellerOrders` | `app/index.html:2444` | `app/index.html:1874` |
 | `sellerProducts` | `app/index.html:2324` | `app/index.html:1909` |
 | `sellerTab` | `app/index.html:2274` | `app/index.html:1873` |
-| `signOut` | `app/index.html:923` | `app/harness_o9.js:47` |
-| `submitBuyerReorder` | `app/index.html:3127` | `app/harness_o9.js:156` |
-| `syncWholesalerActiveToRealTable` | `app/index.html:3634` | `app/harness_o9.js:40` |
-| `wholesaler` | `app/index.html:947` | `app/harness_o8.js:93`, `app/harness_o9.js:88` |
-| `wholesalerIsPublic` | `app/index.html:1080` | `app/harness_o9.js:86` |
 
 ## 3. Routes
 
@@ -110,9 +92,7 @@ _none_
 | `applySession` | `app/index.html` | 840 |
 | `approveReq` | `app/index.html` | 1905 |
 | `approveReq` | `app/index.html` | 2536 |
-| `approveWholesalerSignup` | `app/harness_o8.js` | 54 |
 | `approveWholesalerSignup` | `app/index.html` | 3716 |
-| `auditActionLabel` | `app/harness_o8.js` | 109 |
 | `auditActionLabel` | `app/index.html` | 4105 |
 | `barcodeSVG` | `app/index.html` | 5712 |
 | `bcOf` | `app/index.html` | 5722 |
@@ -133,7 +113,6 @@ _none_
 | `buyerAnnouncementItems` | `app/index.html` | 1005 |
 | `buyerApprovalItems` | `app/index.html` | 1030 |
 | `buyerBackHome` | `app/index.html` | 2088 |
-| `buyerCanBrowse` | `app/harness_o9.js` | 57 |
 | `buyerCanBrowse` | `app/index.html` | 1083 |
 | `buyerCart` | `app/index.html` | 1668 |
 | `buyerCatalog` | `app/index.html` | 1415 |
@@ -170,7 +149,6 @@ _none_
 | `buyerReorderSheetHtml` | `app/index.html` | 3057 |
 | `buyerTab` | `app/index.html` | 996 |
 | `buyerTabs` | `app/index.html` | 986 |
-| `buyerVisibleWholesalerIds` | `app/harness_o9.js` | 59 |
 | `buyerVisibleWholesalerIds` | `app/index.html` | 1103 |
 | `cancelCycleCount` | `app/index.html` | 3334 |
 | `card1` | `app/index.html` | 4747 |
@@ -200,8 +178,6 @@ _none_
 | `colObj` | `app/index.html` | 5262 |
 | `collectData` | `app/index.html` | 2800 |
 | `colourIndexOfKey` | `app/index.html` | 766 |
-| `confirmDeactivateWholesaler` | `app/harness_o8.js` | 71 |
-| `confirmDeactivateWholesaler` | `app/harness_o9.js` | 20 |
 | `confirmDeactivateWholesaler` | `app/index.html` | 3650 |
 | `continueAsBuyer` | `app/index.html` | 857 |
 | `copyShareLink` | `app/index.html` | 5923 |
@@ -215,7 +191,6 @@ _none_
 | `daysSinceBadgeHtml` | `app/index.html` | 3287 |
 | `daysSinceLastOrder` | `app/index.html` | 3282 |
 | `decide` | `app/index.html` | 3606 |
-| `declineWholesalerSignup` | `app/harness_o8.js` | 63 |
 | `declineWholesalerSignup` | `app/index.html` | 3724 |
 | `deepLinkParams` | `app/index.html` | 6111 |
 | `defaultLocId` | `app/index.html` | 552 |
@@ -243,12 +218,8 @@ _none_
 | `editProduct` | `app/index.html` | 2341 |
 | `editRestrictedCatalog` | `app/index.html` | 6023 |
 | `effPrice` | `app/index.html` | 2045 |
-| `el` | `app/test_o8_auditlog.js` | 9 |
-| `el` | `app/test_o9_deactivation.js` | 9 |
-| `elChecked` | `app/test_o8_auditlog.js` | 10 |
 | `endTour` | `app/index.html` | 4715 |
 | `enforceBaseLogins` | `app/index.html` | 4846 |
-| `enforceWholesalerActive` | `app/harness_o9.js` | 31 |
 | `enforceWholesalerActive` | `app/index.html` | 3680 |
 | `ensureAllLoc` | `app/index.html` | 565 |
 | `ensureLoc` | `app/index.html` | 558 |
@@ -266,13 +237,9 @@ _none_
 | `epGridCell` | `app/index.html` | 5355 |
 | `epPhotoGrid` | `app/index.html` | 5247 |
 | `epSizesList` | `app/index.html` | 5302 |
-| `esc` | `app/harness_o8.js` | 95 |
-| `esc` | `app/harness_o9.js` | 90 |
 | `esc` | `app/index.html` | 4249 |
-| `esc2` | `app/harness_o8.js` | 97 |
 | `esc2` | `app/index.html` | 5847 |
 | `exitPreview` | `app/index.html` | 2430 |
-| `exportAuditLogCSV` | `app/harness_o8.js` | 99 |
 | `exportAuditLogCSV` | `app/index.html` | 4117 |
 | `exportClientsCSV` | `app/index.html` | 3501 |
 | `exportOrdersCSV` | `app/index.html` | 5609 |
@@ -285,8 +252,6 @@ _none_
 | `flashSaved` | `app/index.html` | 950 |
 | `fld` | `app/index.html` | 5692 |
 | `flyToCart` | `app/index.html` | 1661 |
-| `freshProduct` | `app/test_grid.js` | 19 |
-| `freshProduct` | `app/test_grid2.js` | 18 |
 | `gd` | `app/index.html` | 1825 |
 | `genStrongPassword` | `app/index.html` | 3892 |
 | `gm` | `app/index.html` | 1826 |
@@ -342,7 +307,6 @@ _none_
 | `locPickerHTML` | `app/index.html` | 2624 |
 | `locStockOf` | `app/index.html` | 824 |
 | `locTotals` | `app/index.html` | 2711 |
-| `logAudit` | `app/harness_o8.js` | 1 |
 | `logAudit` | `app/index.html` | 2819 |
 | `logClientVisit` | `app/index.html` | 4909 |
 | `loginPhoneToSyntheticEmail` | `app/index.html` | 873 |
@@ -370,11 +334,6 @@ _none_
 | `oBtn` | `app/index.html` | 2934 |
 | `obtn` | `app/index.html` | 1966 |
 | `of` | `app/index.html` | 2374 |
-| `ok` | `app/test_grid.js` | 13 |
-| `ok` | `app/test_grid2.js` | 11 |
-| `ok` | `app/test_grid3.js` | 12 |
-| `ok` | `app/test_o8_auditlog.js` | 6 |
-| `ok` | `app/test_o9_deactivation.js` | 6 |
 | `onEpSizesChange` | `app/index.html` | 5344 |
 | `onScanResult` | `app/index.html` | 5769 |
 | `onboardingHtml` | `app/index.html` | 3553 |
@@ -382,7 +341,6 @@ _none_
 | `openBuyerOrder` | `app/index.html` | 4459 |
 | `openBuyerReorder` | `app/index.html` | 3105 |
 | `openCatalog` | `app/index.html` | 2098 |
-| `openDeactivateWholesaler` | `app/harness_o9.js` | 9 |
 | `openDeactivateWholesaler` | `app/index.html` | 3640 |
 | `openFavoritesReorder` | `app/index.html` | 1239 |
 | `openGallery` | `app/index.html` | 1813 |
@@ -393,7 +351,6 @@ _none_
 | `openRepRequests` | `app/index.html` | 5119 |
 | `openRequest` | `app/index.html` | 1349 |
 | `openScanner` | `app/index.html` | 5745 |
-| `openSupplier` | `app/harness_o9.js` | 66 |
 | `openSupplier` | `app/index.html` | 1346 |
 | `openSupplier` | `app/index.html` | 2069 |
 | `openTransfer` | `app/index.html` | 2657 |
@@ -424,9 +381,7 @@ _none_
 | `orderTs` | `app/index.html` | 5570 |
 | `orderZone` | `app/index.html` | 1459 |
 | `outOfStockPillHtml` | `app/index.html` | 2180 |
-| `ownerActivityLogEntries` | `app/harness_o8.js` | 14 |
 | `ownerActivityLogEntries` | `app/index.html` | 4073 |
-| `ownerActivityLogView` | `app/harness_o8.js` | 119 |
 | `ownerActivityLogView` | `app/index.html` | 4079 |
 | `ownerCopyLoginResult` | `app/index.html` | 3968 |
 | `ownerCreateLogin` | `app/index.html` | 3905 |
@@ -447,7 +402,6 @@ _none_
 | `ownerRevenueReport` | `app/index.html` | 3474 |
 | `ownerRunSearch` | `app/index.html` | 4166 |
 | `ownerSaveProduct` | `app/index.html` | 4053 |
-| `ownerSaveWholesaler` | `app/harness_o8.js` | 20 |
 | `ownerSaveWholesaler` | `app/index.html` | 3831 |
 | `ownerSearchResults` | `app/index.html` | 4141 |
 | `ownerSearchView` | `app/index.html` | 4162 |
@@ -455,8 +409,6 @@ _none_
 | `ownerSendLoginWhatsApp` | `app/index.html` | 3998 |
 | `ownerTab` | `app/index.html` | 1967 |
 | `ownerTab` | `app/index.html` | 2935 |
-| `ownerToggleActive` | `app/harness_o8.js` | 83 |
-| `ownerToggleActive` | `app/harness_o9.js` | 1 |
 | `ownerToggleActive` | `app/index.html` | 3609 |
 | `ownerTotals` | `app/index.html` | 3507 |
 | `ownerWholesalers` | `app/index.html` | 1968 |
@@ -474,7 +426,6 @@ _none_
 | `pickListHtml` | `app/index.html` | 2968 |
 | `pickProductImg` | `app/index.html` | 5227 |
 | `pickProductImgs` | `app/index.html` | 5248 |
-| `placeOrder` | `app/harness_o9.js` | 92 |
 | `placeOrder` | `app/index.html` | 1703 |
 | `postCycleCount` | `app/index.html` | 3390 |
 | `prepackZone` | `app/index.html` | 1484 |
@@ -540,10 +491,7 @@ _none_
 | `repActivitySummaryHtml` | `app/index.html` | 5105 |
 | `repLastOrderTs` | `app/index.html` | 5100 |
 | `repOrderCount` | `app/index.html` | 5099 |
-| `reset` | `app/test_grid2.js` | 14 |
 | `resetDemo` | `app/index.html` | 2862 |
-| `resetGlobals` | `app/test_o8_auditlog.js` | 29 |
-| `resetGlobals` | `app/test_o9_deactivation.js` | 31 |
 | `resizeImageFile` | `app/index.html` | 5188 |
 | `resolveRepRequest` | `app/index.html` | 5123 |
 | `respondToEditRequest` | `app/index.html` | 2439 |
@@ -634,7 +582,6 @@ _none_
 | `shake` | `app/index.html` | 1660 |
 | `shareLink` | `app/index.html` | 5848 |
 | `showErr` | `app/index.html` | 5938 |
-| `signOut` | `app/harness_o9.js` | 47 |
 | `signOut` | `app/index.html` | 923 |
 | `sizeCellFieldHtml` | `app/index.html` | 5453 |
 | `startCameraScan` | `app/index.html` | 5756 |
@@ -645,14 +592,12 @@ _none_
 | `stockVOf` | `app/index.html` | 784 |
 | `stopScan` | `app/index.html` | 5765 |
 | `submitBuyerOrderEditRequest` | `app/index.html` | 4439 |
-| `submitBuyerReorder` | `app/harness_o9.js` | 156 |
 | `submitBuyerReorder` | `app/index.html` | 3127 |
 | `submitReorder` | `app/index.html` | 3089 |
 | `submitRepRequestForm` | `app/index.html` | 4948 |
 | `submitRequest` | `app/index.html` | 1364 |
 | `submitWholesalerSignup` | `app/index.html` | 1395 |
 | `supplierFilter` | `app/index.html` | 1343 |
-| `syncWholesalerActiveToRealTable` | `app/harness_o9.js` | 40 |
 | `syncWholesalerActiveToRealTable` | `app/index.html` | 3634 |
 | `tb` | `app/index.html` | 4592 |
 | `tfCols` | `app/index.html` | 2676 |
@@ -699,10 +644,7 @@ _none_
 | `wLocations` | `app/index.html` | 550 |
 | `whatsappBroadcastSheetHtml` | `app/index.html` | 3257 |
 | `whatsappBroadcastText` | `app/index.html` | 3246 |
-| `wholesaler` | `app/harness_o8.js` | 93 |
-| `wholesaler` | `app/harness_o9.js` | 88 |
 | `wholesaler` | `app/index.html` | 947 |
-| `wholesalerIsPublic` | `app/harness_o9.js` | 86 |
 | `wholesalerIsPublic` | `app/index.html` | 1080 |
 | `wholesalerProductSearchBlob` | `app/index.html` | 1088 |
 | `wholesalerSignupsSectionHtml` | `app/index.html` | 3701 |
@@ -712,11 +654,4 @@ _none_
 | Lines | File |
 |---|---|
 | 6249 | `app/index.html` |
-| 313 | `app/test_o9_deactivation.js` |
-| 197 | `app/harness_o9.js` |
-| 172 | `app/test_o8_auditlog.js` |
-| 142 | `app/harness_o8.js` |
-| 106 | `app/test_grid.js` |
-| 103 | `app/test_grid2.js` |
-| 41 | `app/test_grid3.js` |
 | 16 | `app/sw.js` |
