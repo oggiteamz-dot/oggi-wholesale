@@ -1,0 +1,5 @@
+node_modules/
+.oggi-gate-status.json
+docs/feature-inventory.json
+docs/.inventory-baseline.json
+evidence/
